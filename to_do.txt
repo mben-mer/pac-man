@@ -1,0 +1,85 @@
+packaging:
+	Le jeu packagé ne se lancera pas par
+	double-clic. pac-man.py exige exactement un
+	argument, config.json. Un joueur qui
+	double-clique sur l'exécutable téléchargé
+	depuis itch.io n'en donne aucun : il verra le
+	message d'usage et le jeu se fermera. Le sujet
+	demande que le paquet soit « fully functional
+	». Il faut décider d'une solution, par
+	exemple : si le jeu est packagé et lancé sans
+	argument, il utilise le config.json placé à
+	côté de l'exécutable. Le mode python3
+	pac-man.py config.json reste inchangé pour
+	l'évaluation.
+
+	Les highscores seraient perdus à chaque
+	lancement. HIGHSCORE_FILE part de BASE_DIR,
+	qui pointe vers le dossier temporaire de
+	PyInstaller (_MEIPASS) une fois packagé. Il
+	faut le placer à côté de l'exécutable
+	(sys.executable).
+	- Des instructions dans le paquet : le sujet
+	demande un petit fichier texte livré avec le
+	jeu (« minimal in-package instructions »), qui
+	décrit les contrôles, les options et la
+	configuration.
+
+	Une commande pour reconstruire le paquet : «
+	You may be asked to regenerate the package
+	during the peer review ». Ajoute une règle
+	package dans le Makefile (uv run pyinstaller
+	pacman.spec).
+
+	la page itch.io en « non listée » (unlisted)
+	ou privée, avec le jeu gratuit ;
+
+	construire un paquet par système. PyInstaller
+	ne fabrique un exécutable que pour le système
+	sur lequel il tourne : un build sur Mac donne
+	un exécutable Mac. Si l'évaluateur est sur
+	Linux, il faudra aussi construire sur Linux,
+	par exemple sur une machine de l'école.
+
+
+readme:
+	Description, Instructions, et Resources, avec
+	la description de l'usage de l'IA (pour
+	quelles tâches et quelles parties du projet) ;
+
+	Configuration : chaque clé, sa valeur par
+	défaut, ses bornes. Expliquer pacgum (999 pour
+	remplir toujours le labyrinthe, et le message
+	quand ça dépasse) et les commentaires # ;
+
+	Highscore : le fonctionnement et les raisons
+	des choix (emplacement fixe, top 10, plafond à
+	99 999 999, robustesse) ;
+
+	Maze Generation : comment le paquet A-Maze-ing
+	est utilisé (seed 42 pour le niveau 1, puis
+	aléatoire, perfect=False, gestion des erreurs) ;
+
+	Implementation et General Software
+	Architecture : les modules, les classes et
+	leurs liens (machine à états, App, Game,
+	Level, entités, rendu compatible MLX…) ;
+
+	Project Management, avec un lien vers le
+	dossier ci-dessous.
+
+
+dossier de gestion de projet:
+	(chapitre VIII), Le sujet dit «
+	special care will be given to project management
+	». Les exemples qu'il donne : planning (Gantt
+	ou Kanban), suivi réel comparé au planning,
+	analyse et choix, risques et parades,
+	d'acceptation (fonctionnalités testées, bugs
+	trouvés et corrigés), blocages et conflits. Les
+	bugs qu'on a trouvés et corrigés ensemble (le
+	trouvés et corrigés), blocages et conflits. Les
+	bugs qu'on a trouvés et corrigés ensemble (le
+	bugs qu'on a trouvés et corrigés ensemble (le
+	conflits de fusion…) sont exactement la matière
+	du plan de tests et des blocages.

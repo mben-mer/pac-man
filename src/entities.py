@@ -264,12 +264,13 @@ class Ghost(Entity):
         self.rng = random.Random()
 
     def increase_difficulty(self, index: int) -> None:
-        """Accélère le fantôme selon le niveau, sans descendre sous 14.
+        """Accélère le fantôme selon le niveau, sans descendre sous 16.
 
         Appelée une fois, à la création du fantôme (Level.__init__) :
         un pas dure MOVE_DELAY - index images (24 au niveau 1, 23 au
-        niveau 2...), jamais moins de 14. Repartir de Ghost.MOVE_DELAY,
-        la valeur de la classe, évite d'accumuler si elle est rappelée.
+        niveau 2...), jamais moins de 16, pour rester plus lent que
+        Pac-Man (14). Repartir de Ghost.MOVE_DELAY, la valeur de la
+        classe, évite d'accumuler si elle est rappelée.
 
         Args:
             index: index du niveau (0 pour le premier).

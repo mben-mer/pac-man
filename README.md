@@ -53,6 +53,7 @@ program would (see [Implementation](#implementation)).
 | `make clean` | Removes `__pycache__`, `.mypy_cache`, `.pytest_cache`, `build`, `dist` |
 | `make lint` | `flake8 .` and `mypy .` with the flags required by the subject |
 | `make lint-strict` | `flake8 .` and `mypy . --strict` |
+| `make package` | Builds the packaged game and its zip in `dist/` (see [Packaged version](#packaged-version)) |
 
 ### Running without the Makefile
 
@@ -92,16 +93,28 @@ missing argument, or more than one, prints a usage message and exits cleanly.
 ### Packaged version
 
 The game is packaged with **PyInstaller** from the spec at the root
-(`pacman.spec`, single executable that bundles `assets/` and `config.json`):
+(`pacman.spec`: one executable that bundles the `assets/` folder).
 
 ```bash
-uv run pyinstaller pacman.spec      # executable in dist/
+make package
 ```
 
-> **TODO before submission**: itch.io link (unlisted build), Linux build,
-> double-click launch without argument, highscores stored next to the
-> executable, in-package instructions file, `make package` rule. See
-> [`gestion_de_projet_commun/reste_a_faire.md`](gestion_de_projet_commun/reste_a_faire.md).
+This builds `dist/pacman`, copies `config.json` and `HOW_TO_PLAY.txt` next to
+it and zips the three files into `dist/pacman-<os>.zip` (for example
+`pacman-darwin.zip` on macOS, `pacman-linux.zip` on Linux). PyInstaller only
+builds for the system it runs on, so the package is built once per system.
+
+- **Launch**: double-click `pacman`, or run `./pacman` from a terminal. With no
+  argument, the packaged game reads the `config.json` **next to the
+  executable**, so the player can edit it. `./pacman other.json` uses another
+  file. `python3 pac-man.py config.json` is unchanged.
+- **Highscores** are saved in `highscore.json` **next to the executable**, so
+  they are kept from one launch to the next.
+- **In-package instructions**: `HOW_TO_PLAY.txt` (launch, controls, rules,
+  cheats, configuration keys, highscores).
+
+> **TODO before submission**: itch.io link (unlisted build) and Linux build.
+> See [`gestion_de_projet_commun/reste_a_faire.md`](gestion_de_projet_commun/reste_a_faire.md).
 
 ## Configuration
 
@@ -163,7 +176,8 @@ game goes back to the main menu with a message.
 
 ## Highscore
 
-- **Storage**: `highscore.json`, at the root of the project:
+- **Storage**: `highscore.json`, at the root of the project (next to the
+  executable in the packaged game, so scores are kept between launches):
   `{"highscores": [{"name": ..., "score": ...}, ...]}`.
 - **Top 10**, sorted by score from best to worst. The sort is stable, so with
   equal scores the older entry stays first. A list of (name, score) pairs is
@@ -252,7 +266,8 @@ grid = maze.maze          # grid[y][x], one integer per cell
   timer, edible mode, ghost waits. So pausing stops everything without extra
   code.
 - Pac-Man takes 14 frames per cell (about 4.3 cells/s). A ghost takes 24 frames
-  per cell at level 1, one frame less at each level, never fewer than 14.
+  per cell at level 1, one frame less at each level, never fewer than 16, so they stay slower
+  than Pac-Man.
 - Entities move **cell by cell** on the logical grid and are drawn **between
   two cells** according to the step's progress, so the movement looks smooth.
   Pac-Man's mouth opens and closes once per cell. Arrow presses are buffered,
@@ -494,6 +509,7 @@ ferait un programme MLX (voir la section « Implémentation » plus bas).
 | `make clean` | Supprime `__pycache__`, `.mypy_cache`, `.pytest_cache`, `build`, `dist` |
 | `make lint` | `flake8 .` et `mypy .` avec les options demandées par le sujet |
 | `make lint-strict` | `flake8 .` et `mypy . --strict` |
+| `make package` | Construit le jeu packagé et son zip dans `dist/` (voir « Version packagée » plus bas) |
 
 ### Lancer sans le Makefile
 
@@ -536,15 +552,28 @@ s'arrête proprement.
 ### Version packagée
 
 Le jeu est packagé avec **PyInstaller** à partir du spec à la racine
-(`pacman.spec`, un seul exécutable qui embarque `assets/` et `config.json`) :
+(`pacman.spec` : un seul exécutable qui embarque le dossier `assets/`).
 
 ```bash
-uv run pyinstaller pacman.spec      # exécutable dans dist/
+make package
 ```
 
-> **À FAIRE avant le rendu** : lien itch.io (build non listé), build Linux,
-> lancement par double-clic sans argument, highscores enregistrés à côté de
-> l'exécutable, fichier d'instructions dans le paquet, règle `make package`.
+Cette commande construit `dist/pacman`, copie `config.json` et
+`HOW_TO_PLAY.txt` à côté et zippe les trois fichiers dans
+`dist/pacman-<système>.zip` (par exemple `pacman-darwin.zip` sur macOS,
+`pacman-linux.zip` sur Linux). PyInstaller ne construit que pour le système
+sur lequel il tourne : le paquet est donc construit une fois par système.
+
+- **Lancement** : double-clic sur `pacman`, ou `./pacman` dans un terminal.
+  Sans argument, le jeu packagé lit le `config.json` **à côté de
+  l'exécutable**, que le joueur peut modifier. `./pacman autre.json` utilise un
+  autre fichier. `python3 pac-man.py config.json` ne change pas.
+- **Les highscores** sont enregistrés dans `highscore.json` **à côté de
+  l'exécutable** : ils sont conservés d'un lancement à l'autre.
+- **Instructions dans le paquet** : `HOW_TO_PLAY.txt` (lancement, contrôles,
+  règles, triches, clés de configuration, highscores).
+
+> **À FAIRE avant le rendu** : lien itch.io (build non listé) et build Linux.
 > Voir [`gestion_de_projet_commun/reste_a_faire.md`](gestion_de_projet_commun/reste_a_faire.md).
 
 ## Configuration
@@ -611,7 +640,9 @@ message.
 
 ## Highscore
 
-- **Stockage** : `highscore.json`, à la racine du projet :
+- **Stockage** : `highscore.json`, à la racine du projet (à côté de
+  l'exécutable dans le jeu packagé, pour garder les scores d'un lancement à
+  l'autre) :
   `{"highscores": [{"name": ..., "score": ...}, ...]}`.
 - **Top 10**, trié du meilleur au moins bon score. Le tri est stable : à
   score égal, l'entrée la plus ancienne reste devant. On utilise une liste de
@@ -708,7 +739,7 @@ grid = maze.maze          # grid[y][x], un entier par case
   sans code en plus.
 - Pac-Man met 14 images par case (environ 4,3 cases par seconde). Un fantôme
   met 24 images par case au niveau 1, une image de moins à chaque niveau,
-  jamais moins de 14.
+  jamais moins de 16, pour rester plus lent que Pac-Man.
 - Les entités se déplacent **case par case** sur la grille logique et sont
   dessinées **entre deux cases** selon l'avancement du pas, donc le mouvement
   paraît fluide. La bouche de Pac-Man s'ouvre et se ferme une fois par case.

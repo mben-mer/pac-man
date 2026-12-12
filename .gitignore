@@ -1,9 +1,23 @@
+# environnement et caches Python
 .venv/
-src/__pycache__/
 __pycache__/
-.DS_Store
-pacman_subject.pdf
+*.pyc
+*.egg-info/
+.mypy_cache/
 .pytest_cache/
+.ruff_cache/
+
+# packaging (PyInstaller)
 build/
 dist/
-.mypy_cache/
+
+# fichiers écrits par le jeu
+highscore.json
+
+# système et éditeurs
+.DS_Store
+.vscode/
+.idea/
+
+# sujet
+pacman_subject.pdf

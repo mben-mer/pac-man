@@ -25,10 +25,16 @@ MAZE_AREA_HEIGHT = SCREEN_HEIGHT - 2 * MAZE_MARGIN
 #          en dessous, le sprite devrait être rétréci sous SPRITE_SIZE (pixels)
 MIN_CELL_SIZE = math.ceil(SPRITE_SIZE / SPRITE_CELL_RATIO)
 
-# dossier des fichiers du jeu : le dossier temporaire de PyInstaller
-# dans l'exécutable, la racine du projet sinon
-BASE_DIR = Path(getattr(sys, "_MEIPASS",
-                        Path(__file__).resolve().parent.parent))
+# racine du projet (lancement avec python3 pac-man.py)
+PROJECT_DIR = Path(__file__).resolve().parent.parent
+# dossier des fichiers du jeu, en lecture seule : le dossier temporaire
+# de PyInstaller dans l'exécutable (recréé à chaque lancement), la racine
+# du projet sinon
+BASE_DIR = Path(getattr(sys, "_MEIPASS", PROJECT_DIR))
+# dossier des fichiers écrits par le jeu : à côté de l'exécutable, pour
+# qu'ils restent entre deux lancements, la racine du projet sinon
+DATA_DIR = (Path(sys.executable).resolve().parent
+            if getattr(sys, "frozen", False) else PROJECT_DIR)
 ASSETS_DIR = str(BASE_DIR / "assets")
 MENU_DIR = f"{ASSETS_DIR}/menu"
 FONT_FILE = f"{ASSETS_DIR}/other/font.png"
@@ -40,4 +46,4 @@ WHITE_GHOST = f"{ASSETS_DIR}/ghosts/white_ghost.png"
 PACMAN_DIR = f"{ASSETS_DIR}/pacman"
 PACGUM_DIR = f"{ASSETS_DIR}/other/dot.png"
 SPACGUM_DIR = f"{ASSETS_DIR}/other/strawberry.png"
-HIGHSCORE_FILE = str(BASE_DIR / "highscore.json")
+HIGHSCORE_FILE = str(DATA_DIR / "highscore.json")

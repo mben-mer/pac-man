@@ -1,0 +1,77 @@
+PAC-MAN - Ghosts! More ghosts!
+==============================
+Made as part of the 42 curriculum by badekeul and mben-mer.
+
+
+LAUNCH
+------
+Keep these files together in the same folder:
+    pacman            the game
+    config.json       the configuration (you can edit it)
+    HOW_TO_PLAY.txt   this file
+
+- Double-click "pacman", or from a terminal:
+      ./pacman                 uses the config.json next to the game
+      ./pacman other.json      uses another configuration file
+- macOS: the game is not signed, so macOS may block it the first time.
+  Right-click "pacman" > Open > Open, or in a terminal:
+      xattr -d com.apple.quarantine pacman
+- Linux: if it does not start, make it executable first:
+      chmod +x pacman
+
+
+CONTROLS
+--------
+    Move                Arrow keys, WASD (QWERTY) or ZQSD (AZERTY)
+    Menus               Up / Down, Enter or Space to confirm
+    Pause / resume      Esc
+    Cheat menu          Pause > CHEAT
+    Enter your name     Letters, digits, space, Backspace,
+                        Enter to save, Esc to leave without saving
+
+
+RULES
+-----
+- Eat every pac-gum to clear the level. Clear every level to win.
+- A ghost that touches you costs a life. No lives left: game over.
+- When the level timer reaches 0, you lose a life and the timer restarts.
+- Super pac-gum (strawberry in the corners): ghosts turn blue for about
+  8 seconds and you can eat them.
+- Your score and lives carry over to the next level.
+
+
+CHEAT MODE (Pause > CHEAT)
+--------------------------
+    INVINCIBLE      ghosts cannot take a life
+    FREEZE GHOSTS   ghosts stop moving
+    SPEED           Pac-Man moves twice as fast
+    INFINITE TIME   the level timer stops
+    +1 LIFE         adds one life
+    SKIP LEVEL      wins the current level
+
+
+CONFIGURATION (config.json)
+---------------------------
+Lines starting with # are comments. An invalid or missing value is
+replaced by its default, with a message in the terminal.
+
+    key                       bounds              default
+    level                     list of {"width": 14..28, "height": 10..28}
+                                                  10 levels, 14x10 to 17x17
+    lives                     1 .. 9              3
+    pacgum                    1 .. 1000           all free cells
+    points_per_pacgum         0 .. 10000          10
+    points_per_super_pacgum   0 .. 100000         50
+    points_per_ghost          0 .. 100000         200
+    seed                      1 .. 2147483648     42   (first level only)
+    level_max_time            10 .. 600           120  (seconds)
+
+If "pacgum" is larger than the number of free cells, every free cell gets
+a pac-gum (the shipped config uses 999 on purpose).
+
+
+HIGHSCORES
+----------
+The top 10 is saved in "highscore.json", created next to the game the
+first time a score is saved. Keep it in the same folder to keep your
+scores. Delete it to reset them.

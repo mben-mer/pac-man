@@ -114,7 +114,7 @@ builds for the system it runs on, so the package is built once per system.
   cheats, configuration keys, highscores).
 
 > **TODO before submission**: itch.io link (unlisted build) and Linux build.
-> See [`gestion_de_projet_commun/reste_a_faire.md`](gestion_de_projet_commun/reste_a_faire.md).
+> See [`project_management/reste_a_faire.md`](project_management/reste_a_faire.md).
 
 ## Configuration
 
@@ -370,15 +370,16 @@ We split the work by domain so that each of us worked mostly in our own files:
 - **mben-mer**: analysis of the subject and of the maze package,
   configuration parsing, ghost AI (BFS and the four behaviours), game mechanics
   (pac-gums, edible mode, staggered release), `Game` / `Level` structure, first
-  PyInstaller build, GitHub repository and Kanban.
+  PyInstaller build, GitHub repository.
 - **badekeul**: MLX-compatible rendering and layout, bitmap font, every menu
   and screen, highscores, HUD, score and level timer, cheat mode, ghost
   visuals, robustness of asset loading, Makefile and lint.
 
 How we worked:
 
-- **GitHub repository** and **Kanban board** (Backlog / Todo / In Progress /
-  Review / Done, with labels per module).
+- **GitHub repository** shared by both members, and **to-do lists** in the
+  repository to follow the tasks left (now in
+  [`project_management/reste_a_faire.md`](project_management/reste_a_faire.md)).
 - **Workflow**: commit locally, `git fetch`, check conflicts with
   `git merge-tree`, `git pull --no-rebase`, run the game and `make lint` after
   every merge, then send the other person the list of changes.
@@ -391,17 +392,11 @@ How we worked:
   invincible blocking edible ghosts, pac-gums tied to the maze seed) are listed
   with their fixes.
 
-Everything is in the project management folders:
-
-- [`gestion_de_projet_commun/`](gestion_de_projet_commun/): overall planning,
-  task split, architecture and interfaces, Git integration and conflicts,
-  integration tests, remaining work.
-- [`gestion_de_projet_badekeul/`](gestion_de_projet_badekeul/) and
-  [`gestion_de_projet_mben-mer/`](gestion_de_projet_mben-mer/): each member's
-  planning, technical choices, problems and solutions, risks, acceptance
-  tests and personal review.
-
-These documents are written in French.
+Everything is in the project management folder,
+[`project_management/`](project_management/): planning (planned
+vs. done), organisation (task split, tools, Git method, use of AI),
+architecture, technical choices, problems and conflicts, risks, acceptance
+tests, review and remaining work. These documents are written in French.
 
 ## Resources
 
@@ -574,7 +569,7 @@ sur lequel il tourne : le paquet est donc construit une fois par système.
   règles, triches, clés de configuration, highscores).
 
 > **À FAIRE avant le rendu** : lien itch.io (build non listé) et build Linux.
-> Voir [`gestion_de_projet_commun/reste_a_faire.md`](gestion_de_projet_commun/reste_a_faire.md).
+> Voir [`project_management/reste_a_faire.md`](project_management/reste_a_faire.md).
 
 ## Configuration
 
@@ -849,15 +844,16 @@ dans ses propres fichiers :
 - **mben-mer** : analyse du sujet et du package de labyrinthe, parsing de la
   configuration, IA des fantômes (BFS et les quatre comportements), mécanique
   de jeu (pacgums, mode mangeable, sortie échelonnée), structure
-  `Game` / `Level`, premier build PyInstaller, dépôt GitHub et Kanban.
+  `Game` / `Level`, premier build PyInstaller, dépôt GitHub.
 - **badekeul** : rendu compatible MLX et mise en page, police bitmap, tous les
   menus et écrans, highscores, HUD, score et chrono du niveau, cheat mode,
   visuels des fantômes, robustesse du chargement des images, Makefile et lint.
 
 Notre façon de travailler :
 
-- **Dépôt GitHub** et **tableau Kanban** (Backlog / Todo / In Progress /
-  Review / Done, avec des étiquettes par module).
+- **Dépôt GitHub** partagé par les deux membres, et **listes de tâches** dans
+  le dépôt pour suivre ce qui restait à faire (aujourd'hui dans
+  [`project_management/reste_a_faire.md`](project_management/reste_a_faire.md)).
 - **Méthode** : commit en local, `git fetch`, vérification des conflits avec
   `git merge-tree`, `git pull --no-rebase`, lancement du jeu et `make lint`
   après chaque merge, puis envoi de la liste des changements à l'autre.
@@ -872,17 +868,12 @@ Notre façon de travailler :
   les fantômes, pacgums liées à la seed du labyrinthe) sont listés avec leurs
   corrections.
 
-Tout est dans les dossiers de gestion de projet :
-
-- [`gestion_de_projet_commun/`](gestion_de_projet_commun/) : planning global,
-  répartition des tâches, architecture et interfaces, intégration Git et
-  conflits, tests d'intégration, reste à faire.
-- [`gestion_de_projet_badekeul/`](gestion_de_projet_badekeul/) et
-  [`gestion_de_projet_mben-mer/`](gestion_de_projet_mben-mer/) : planning,
-  choix techniques, problèmes et solutions, risques, tests d'acceptation et
-  bilan personnel de chaque membre.
-
-Ces documents sont rédigés en français.
+Tout est dans le dossier de gestion de projet,
+[`project_management/`](project_management/) : planning (prévu et
+réalisé), organisation (répartition, outils, méthode Git, usage de l'IA),
+architecture, choix techniques, problèmes et conflits, risques, tests
+d'acceptation, bilan et reste à faire. Ces documents sont rédigés en
+français.
 
 ## Ressources
 

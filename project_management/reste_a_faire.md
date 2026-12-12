@@ -23,5 +23,6 @@
 ## Avant le rendu
 
 - [x] Vider `highscore.json` des scores de test (retiré du dépôt, ignoré par git).
-- [ ] Supprimer `to_do.txt` ou le déplacer ici.
+- [x] Supprimer `to_do.txt` ou le déplacer ici.
+- [x] Un seul dossier de gestion de projet (dossiers personnels fusionnés ici).
 - [ ] Relecture croisée : chacun sait expliquer le code de l'autre.

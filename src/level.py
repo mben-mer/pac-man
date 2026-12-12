@@ -150,7 +150,7 @@ class Level(State):
 
         self.gum_image = Image(PACGUM_DIR)
         self.super_image = Image(SPACGUM_DIR)
-        self.rand = random
+        self.rand = random.Random()
         self.super_gum: set[tuple[int, int]] = set()
         self.gum: set[tuple[int, int]] = set()
         self.construct_gum()

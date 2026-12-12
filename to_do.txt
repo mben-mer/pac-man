@@ -83,3 +83,7 @@ dossier de gestion de projet:
 	bugs qu'on a trouvés et corrigés ensemble (le
 	conflits de fusion…) sont exactement la matière
 	du plan de tests et des blocages.
+
+
+
+razatlab1@gmail.com

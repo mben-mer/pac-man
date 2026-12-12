@@ -13,7 +13,7 @@ class Entity(ABC):
     seul l'affichage la place entre deux cases pendant un pas.
     """
     TOUCH_DISTANCE = 0.5
-    MOVE_DELAY = 12
+    MOVE_DELAY = 14
     WALLS = {(0, -1): 1,    # nord
              (1, 0): 2,     # est
              (0, 1): 4,     # sud
@@ -274,7 +274,7 @@ class Ghost(Entity):
         Args:
             index: index du niveau (0 pour le premier).
         """
-        self.MOVE_DELAY = max(14, Ghost.MOVE_DELAY - index)
+        self.MOVE_DELAY = max(16, Ghost.MOVE_DELAY - index)
 
     def update(self, grid: list[list[int]]) -> None:
         """Fait avancer le mode mangeable et le pas en cours, une image.

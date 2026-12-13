@@ -26,7 +26,6 @@ LIVES_Y = 264
 LEVEL_Y = 72
 TIME_Y = 168
 PACGUMS_Y = 264
-SUPER_Y = 296
 CHEAT_Y = 704
 
 # life icons: 4 fit in the 152 usable pixels of the panel

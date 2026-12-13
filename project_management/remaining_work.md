@@ -12,7 +12,8 @@
 - [x] `package` rule in the `Makefile` (`uv run pyinstaller pacman.spec`).
 - [x] One build per system (macOS and Linux).
 - [x] Unlisted or private itch.io page, free game:
-      [razatlab1.itch.io/pac-man-42](https://razatlab1.itch.io/pac-man-42).
+      [razatlab1.itch.io/pac-man-42](https://razatlab1.itch.io/pac-man-42)
+      (password: `pacman42`).
 
 ## README (chapter IX)
 

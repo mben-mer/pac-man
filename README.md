@@ -114,8 +114,9 @@ builds for the system it runs on, so the package is built once per system.
   cheats, configuration keys, highscores).
 
 **Download**: the packaged game is available for free on itch.io:
-**[razatlab1.itch.io/pac-man-42](https://razatlab1.itch.io/pac-man-42)**. Builds are available
-for macOS and Linux.
+**[razatlab1.itch.io/pac-man-42](https://razatlab1.itch.io/pac-man-42)**
+(private page, password: `pacman42`). Builds are available for macOS and
+Linux.
 
 ## Configuration
 
@@ -570,8 +571,9 @@ sur lequel il tourne : le paquet est donc construit une fois par système.
   règles, triches, clés de configuration, highscores).
 
 **Téléchargement** : le jeu packagé est disponible gratuitement sur itch.io :
-**[razatlab1.itch.io/pac-man-42](https://razatlab1.itch.io/pac-man-42)**. Des builds sont
-disponibles pour macOS et Linux.
+**[razatlab1.itch.io/pac-man-42](https://razatlab1.itch.io/pac-man-42)**
+(page privée, mot de passe : `pacman42`). Des builds sont disponibles pour
+macOS et Linux.
 
 ## Configuration
 

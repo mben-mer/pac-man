@@ -36,15 +36,15 @@ full time**, or **5 to 7 weeks part time** (about 30 to 40 person-days).
 | 1 – 2 Dec. | Ghost speed-up per level, mypy error in the parser | Cheat menu (6 options), Esc to resume, lives as "xN", blinking ghost sprites, clean flake8 and mypy, docstrings, ZQSD, crash-safe image loading, new instructions screen |
 | 4 Dec. | | `Makefile`, fixed ghost speed per level, cleaned config, hidden pygame banner |
 | 12 Dec. | Project management | Pac-gum randomness, progressive default levels, README (English and French), packaging (double-click, highscores kept, `make package`, `HOW_TO_PLAY.txt`), project management |
-| 13 Dec. | | Docstrings and project management translated into English |
+| 13 Dec. | | Docstrings and project management translated into English, itch.io page |
 
 ## Gaps between planned and actual
 
 - **Packaging**: the risk was known from the start, but the first build was
   only made on 17 November (week 4 instead of week 1). It revealed a path
   problem, fixed the same day. The final version (double-click, highscores
-  kept, instructions, `make package`) was only done on 12 December. The Linux
-  build and the itch.io page are still to do.
+  kept, instructions, `make package`) was only done on 12 December, and the
+  [itch.io page](https://razatlab1.itch.io/pac-man-42) on 13 December, with the macOS and Linux builds.
 - **The BFS took much less time than planned** (less than an hour instead of
   the estimated 3 to 4 hours). Its **integration** into the existing code took
   longer, because of coordinate conventions.

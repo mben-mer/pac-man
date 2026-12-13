@@ -10,8 +10,9 @@
 - [x] Small instructions file shipped with the game (controls, options,
       configuration).
 - [x] `package` rule in the `Makefile` (`uv run pyinstaller pacman.spec`).
-- [ ] One build per system (at least macOS and Linux).
-- [ ] Unlisted or private itch.io page, free game.
+- [x] One build per system (macOS and Linux).
+- [x] Unlisted or private itch.io page, free game:
+      [razatlab1.itch.io/pac-man-42](https://razatlab1.itch.io/pac-man-42).
 
 ## README (chapter IX)
 

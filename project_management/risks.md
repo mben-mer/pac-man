@@ -15,7 +15,7 @@
 | mypy errors piling up at the end of the project | Medium | Medium | `make lint` before each push | Handled (0 errors since 1 Dec.) |
 | Packaged game that cannot start with a double-click | High | High | `config.json` next to the executable when there is no argument | Handled |
 | Highscores lost in the packaged game | High | Medium | File placed next to the executable | Handled |
-| Package built on macOS while the reviewer uses Linux | High | High | `make package` on a Linux machine at school | To do |
+| Package built on macOS while the reviewer uses Linux | High | High | `make package` on a Linux machine at school | Handled |
 | Having to explain code written with AI | Medium | High | Every part read again, docstrings everywhere, cross-review | In progress |
 
 ## Findings about the `mazegenerator` package (mben-mer)

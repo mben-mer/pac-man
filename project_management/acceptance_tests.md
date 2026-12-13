@@ -101,5 +101,5 @@
 | Executable started from another folder | ✅ (after the path fix) |
 | Packaged game without an argument: reads the `config.json` next to it | ✅ |
 | Packaged game: reads the `highscore.json` next to it | ✅ |
-| Packaged game: score saved, still there at the next launch | To do |
-| Build and run on a 42 Linux machine | To do |
+| Packaged game: score saved, still there at the next launch (macOS and Linux) | ✅ |
+| Build and run on a 42 Linux machine | ✅ |

@@ -113,8 +113,9 @@ builds for the system it runs on, so the package is built once per system.
 - **In-package instructions**: `HOW_TO_PLAY.txt` (launch, controls, rules,
   cheats, configuration keys, highscores).
 
-> **TODO before submission**: itch.io link (unlisted build) and Linux build.
-> See [`project_management/remaining_work.md`](project_management/remaining_work.md).
+**Download**: the packaged game is available for free on itch.io:
+**[razatlab1.itch.io/pac-man-42](https://razatlab1.itch.io/pac-man-42)**. Builds are available
+for macOS and Linux.
 
 ## Configuration
 
@@ -568,8 +569,9 @@ sur lequel il tourne : le paquet est donc construit une fois par système.
 - **Instructions dans le paquet** : `HOW_TO_PLAY.txt` (lancement, contrôles,
   règles, triches, clés de configuration, highscores).
 
-> **À FAIRE avant le rendu** : lien itch.io (build non listé) et build Linux.
-> Voir [`project_management/remaining_work.md`](project_management/remaining_work.md).
+**Téléchargement** : le jeu packagé est disponible gratuitement sur itch.io :
+**[razatlab1.itch.io/pac-man-42](https://razatlab1.itch.io/pac-man-42)**. Des builds sont
+disponibles pour macOS et Linux.
 
 ## Configuration
 

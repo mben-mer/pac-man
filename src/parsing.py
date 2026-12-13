@@ -1,15 +1,15 @@
-"""Lecture et validation du fichier de configuration du jeu."""
+"""Reading and validation of the game configuration file."""
 import json
 import sys
 from typing import Any
 
 
 class ConfigParser:
-    """Lit le fichier de configuration et valide chacune de ses valeurs.
+    """Reads the configuration file and validates each of its values.
 
-    Une valeur manquante ou invalide est remplacée par sa valeur par
-    défaut, avec un message sur stderr : le jeu démarre toujours. Le
-    résultat est dans dico_game, prêt à être passé à la partie.
+    A missing or invalid value is replaced by its default value, with a
+    message on stderr: the game always starts. The result is in
+    dico_game, ready to be passed to the game.
     """
 
     RULES: dict[str, tuple[type[int], int, int, None | int]] = {
@@ -40,10 +40,10 @@ class ConfigParser:
     ]
 
     def __init__(self, config_file: str) -> None:
-        """Lit et valide le fichier de configuration.
+        """Reads and validates the configuration file.
 
         Args:
-            config_file: chemin du fichier JSON (avec commentaires #).
+            config_file: path of the JSON file (with # comments).
         """
         self.config = config_file
         self.__data: dict[str, Any] = {}
@@ -55,11 +55,11 @@ class ConfigParser:
         self.construct_level_maze()
 
     def read_file(self) -> None:
-        """Lit le fichier, ignore les lignes # et décode le JSON.
+        """Reads the file, ignores the # lines and decodes the JSON.
 
-        En cas d'erreur (fichier illisible, JSON invalide, racine qui
-        n'est pas un objet), un message est affiché et les données
-        restent vides : toutes les valeurs par défaut seront utilisées.
+        On error (unreadable file, invalid JSON, root that is not an
+        object), a message is printed and the data stays empty: every
+        default value will be used.
         """
         self.__data = {}
         try:
@@ -69,7 +69,7 @@ class ConfigParser:
             print(f"Warning: cannot read '{self.config}' ({e}), "
                   "using default configuration", file=sys.stderr)
             return
-        # ligne vide plutôt que supprimée : les numéros de ligne restent justes
+        # empty line rather than removed: line numbers stay correct
         lines = ["\n" if line.lstrip().startswith('#') else line
                  for line in lines]
         try:
@@ -86,10 +86,10 @@ class ConfigParser:
         self.__data = data
 
     def data_recovery_game(self) -> None:
-        """Valide les clés globales et remplit dico_game.
+        """Validates the global keys and fills dico_game.
 
-        Une clé manquante, du mauvais type ou hors bornes prend sa valeur
-        par défaut. Les clés inconnues sont ignorées.
+        A key that is missing, of the wrong type or out of bounds takes
+        its default value. Unknown keys are ignored.
         """
         for key, (expected, low, high, default) in self.RULES.items():
             if key not in self.__data:
@@ -112,10 +112,10 @@ class ConfigParser:
                 self.dico_game[key] = value
 
     def data_recovery_maze(self) -> None:
-        """Valide chaque niveau de la clé 'level' et remplit level_maze.
+        """Validates each level of the 'level' key and fills level_maze.
 
-        Un niveau invalide est ignoré. Si 'level' est absente ou n'est
-        pas une liste, level_maze reste vide.
+        An invalid level is skipped. If 'level' is missing or is not a
+        list, level_maze stays empty.
         """
         levels = self.__data.get('level')
         if levels is None:
@@ -152,10 +152,10 @@ class ConfigParser:
                 self.level_maze.append(tmp)
 
     def construct_level_maze(self) -> None:
-        """Construit la liste finale des niveaux dans dico_game['levels'].
+        """Builds the final list of levels in dico_game['levels'].
 
-        Les niveaux valides de la config viennent en premier, complétés
-        par les niveaux par défaut pour en avoir au moins autant.
+        The valid levels of the config come first, completed with the
+        default levels so that there are at least as many.
         """
         missing = self.DEFAULT_LEVELS[len(self.level_maze):]
         self.dico_game['levels'] = self.level_maze + [

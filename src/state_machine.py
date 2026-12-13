@@ -1,4 +1,4 @@
-"""Machine à états : passe d'un écran du jeu à l'autre (menus, partie...)."""
+"""State machine: switches from one screen of the game to another."""
 from abc import ABC, abstractmethod
 import pygame
 
@@ -6,77 +6,80 @@ from .render import Screen
 
 
 class State(ABC):
-    """Écran du jeu (menu, partie...) géré par une StateMachine.
+    """Screen of the game (menu, game...) managed by a StateMachine.
 
-    Chaque état reçoit les événements, se met à jour et se dessine
-    uniquement quand il est l'état courant de la machine.
+    Each state receives the events, updates and draws itself only while
+    it is the current state of the machine.
     """
 
     def __init__(self, state_machine: "StateMachine") -> None:
-        """Initialise l'état.
+        """Initialises the state.
 
         Args:
-            state_machine: machine à états qui possède cet état,
-                utilisée pour changer d'état ou quitter le programme.
+            state_machine: state machine that owns this state, used to
+                change state or quit the program.
         """
         self.state_machine = state_machine
 
     @abstractmethod
     def handle_event(self, event: pygame.event.Event) -> None:
-        """Traite un événement pygame (touche pressée, relâchée...).
+        """Handles a pygame event (key pressed, released...).
 
         Args:
-            event: événement reçu par la boucle principale.
+            event: event received by the main loop.
         """
         pass
 
     def on_enter(self) -> None:
-        """Appelée quand la machine passe sur cet état."""
+        """Called when the machine switches to this state."""
         pass
 
     def on_exit(self) -> None:
-        """Appelée quand la machine quitte cet état."""
+        """Called when the machine leaves this state."""
         pass
 
     def update(self) -> None:
-        """Met à jour la logique de l'état, une fois par image."""
+        """Updates the logic of the state, once per frame."""
         pass
 
     @abstractmethod
     def draw(self, screen: Screen) -> None:
-        """Dessine l'état sur l'écran, une fois par image.
+        """Draws the state on the screen, once per frame.
 
         Args:
-            screen: écran (tableau de pixels) sur lequel dessiner.
+            screen: screen (pixel buffer) to draw on.
         """
         pass
 
 
 class StateMachine:
-    """Gère les états du jeu et transmet tout à l'état courant."""
+    """Manages the states of the game and forwards everything to the
+    current state.
+    """
 
     def __init__(self) -> None:
-        """Crée une machine vide, sans état courant, en cours d'exécution."""
+        """Creates an empty running machine, with no current state."""
         self.states: dict[str, State] = {}
         self.current_state: State | None = None
         self.running: bool = True
 
     def add(self, state_name: str, state: State) -> None:
-        """Enregistre un état sous un nom.
+        """Registers a state under a name.
 
         Args:
-            state_name: nom utilisé ensuite avec change().
-            state: état à enregistrer.
+            state_name: name used later with change().
+            state: state to register.
         """
         self.states[state_name] = state
 
     def change(self, state_name: str) -> None:
-        """Passe à un autre état.
+        """Switches to another state.
 
-        Appelle on_exit() de l'état courant puis on_enter() du nouvel état.
+        Calls on_exit() of the current state, then on_enter() of the new
+        one.
 
         Args:
-            state_name: nom de l'état, tel que donné à add().
+            state_name: name of the state, as given to add().
         """
         if self.current_state is not None:
             self.current_state.on_exit()
@@ -84,24 +87,24 @@ class StateMachine:
         self.current_state.on_enter()
 
     def handle_event(self, event: pygame.event.Event) -> None:
-        """Transmet un événement à l'état courant.
+        """Forwards an event to the current state.
 
         Args:
-            event: événement reçu par la boucle principale.
+            event: event received by the main loop.
         """
         if self.current_state is not None:
             self.current_state.handle_event(event)
 
     def update(self) -> None:
-        """Met à jour l'état courant."""
+        """Updates the current state."""
         if self.current_state is not None:
             self.current_state.update()
 
     def draw(self, screen: Screen) -> None:
-        """Dessine l'état courant.
+        """Draws the current state.
 
         Args:
-            screen: écran (tableau de pixels) sur lequel dessiner.
+            screen: screen (pixel buffer) to draw on.
         """
         if self.current_state is not None:
             self.current_state.draw(screen)

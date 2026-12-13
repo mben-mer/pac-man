@@ -1,4 +1,4 @@
-"""Partie en cours : enchaînement des niveaux, vies et contrôles."""
+"""Current game: sequence of levels, lives and controls."""
 import sys
 from typing import Any, TYPE_CHECKING
 
@@ -15,26 +15,27 @@ if TYPE_CHECKING:
 
 
 class Game(State):
-    """Partie en cours : garde ce qui dure toute la partie.
+    """Current game: keeps what lasts for the whole game.
 
-    Les vies et l'index du niveau restent ici d'un niveau à l'autre ;
-    le labyrinthe, Pac-Man et les fantômes appartiennent au niveau en
-    cours (self.level), recréé à chaque nouveau niveau.
+    Lives and the level index stay here from one level to the next; the
+    maze, Pac-Man and the ghosts belong to the current level
+    (self.level), created again for each new level.
     """
 
     def __init__(self, state_machine: StateMachine, end_screen: "EndScreen",
                  hud: Hud, cheats: Cheats, param_game: dict[str, Any]) -> None:
-        """Prépare la partie à partir de la configuration validée.
+        """Prepares the game from the validated configuration.
 
-        Aucun niveau n'est encore créé : new_game() s'en charge quand le
-        joueur lance une partie.
+        No level is created yet: new_game() does it when the player
+        starts a game.
 
         Args:
-            state_machine: machine à états qui possède cette partie.
-            end_screen: écran de fin, qui reçoit le résultat de la partie.
-            hud: HUD dessiné sur les côtés pendant la partie.
-            cheats: état du mode triche, partagé avec le menu triche.
-            param_game: configuration validée (dico_game du parsing).
+            state_machine: state machine that owns this game.
+            end_screen: end screen, which receives the result of the game.
+            hud: HUD drawn on the sides during the game.
+            cheats: state of the cheat mode, shared with the cheat menu.
+            param_game: validated configuration (dico_game from the
+                parser).
         """
         super().__init__(state_machine)
         self.end_screen = end_screen
@@ -49,26 +50,26 @@ class Game(State):
         self.create_levels()
 
     def create_levels(self) -> None:
-        """Remplit self.levels avec la taille (largeur, hauteur) des niveaux.
+        """Fills self.levels with the size (width, height) of the levels.
 
-        À n'appeler qu'une fois : chaque appel ajoute tous les niveaux.
+        Call it only once: each call adds all the levels.
         """
         for level in self.param_game['levels']:
             self.levels.append((level['width'], level['height']))
 
     def load_level(self) -> bool:
-        """Génère le labyrinthe du niveau self.index et crée ce niveau.
+        """Generates the maze of level self.index and creates that level.
 
-        Le premier niveau utilise la seed de la config, les suivants
-        un labyrinthe aléatoire (seed=0). Si la génération ou la
-        création du niveau échoue, un message est affiché et le jeu
-        revient au menu principal, sans traceback.
+        The first level uses the seed of the config, the next ones a
+        random maze (seed=0). If generating or creating the level fails,
+        a message is printed and the game goes back to the main menu,
+        without a traceback.
 
-        L'appelant doit vérifier avant que self.index désigne bien un
-        niveau existant (sinon, la partie est gagnée).
+        The caller must check first that self.index is an existing level
+        (otherwise, the game is won).
 
         Returns:
-            True si le niveau est prêt, False s'il n'a pas pu être créé.
+            True if the level is ready, False if it could not be created.
         """
         seed = self.param_game["seed"] if self.index == 0 else 0
         try:
@@ -93,14 +94,14 @@ class Game(State):
         return True
 
     def new_game(self) -> bool:
-        """Remet la partie à zéro et charge le premier niveau.
+        """Resets the game and loads the first level.
 
-        Les demandes de triche en attente (vies, passage de niveau)
-        sont annulées ; les interrupteurs restent comme ils sont.
+        Pending cheat requests (lives, level skip) are cancelled; the
+        toggles stay as they are.
 
         Returns:
-            True si le premier niveau est prêt, False sinon : la partie
-            ne doit alors pas démarrer.
+            True if the first level is ready, False otherwise: the game
+            must not start then.
         """
         self.index = 0
         self.lives = self.param_game["lives"]
@@ -110,23 +111,22 @@ class Game(State):
         return self.load_level()
 
     def on_exit(self) -> None:
-        """Transmet la sortie de l'état au niveau en cours (pause, menu)."""
+        """Forwards leaving the state to the current level (pause, menu)."""
         assert self.level is not None
         self.level.on_exit()
 
     def update(self) -> None:
-        """Fait avancer le niveau en cours et gère la fin de partie.
+        """Advances the current level and handles the end of the game.
 
-        Les vies demandées par la triche sont d'abord ajoutées au
-        niveau. Le score et les vies sont recopiés depuis le niveau
-        juste après son update, avant tout le reste, pour ne perdre
-        aucun point. Un passage de niveau demandé par la triche
-        termine le niveau. Niveau terminé : passe au suivant, ou,
-        après le dernier, la partie est gagnée. Vies à 0 : la partie
-        est perdue. Dans les deux cas, le résultat (avec le score) est
-        donné à l'écran de fin, puis le jeu y passe. Si le niveau
-        suivant ne peut pas être créé, la partie s'arrête et le jeu
-        revient au menu principal.
+        Lives requested by the cheat are first added to the level. Score
+        and lives are copied from the level right after its update,
+        before anything else, so that no point is lost. A level skip
+        requested by the cheat ends the level. Level finished: go to the
+        next one or, after the last one, the game is won. Lives at 0:
+        the game is lost. In both cases, the result (with the score) is
+        given to the end screen, then the game switches to it. If the
+        next level cannot be created, the game stops and goes back to
+        the main menu.
         """
         assert self.level is not None
 
@@ -157,20 +157,20 @@ class Game(State):
             self.state_machine.change("end_screen")
 
     def draw(self, screen: Screen) -> None:
-        """Dessine le niveau en cours, puis le HUD par-dessus.
+        """Draws the current level, then the HUD on top of it.
 
         Args:
-            screen: écran (tableau de pixels) sur lequel dessiner.
+            screen: screen (pixel buffer) to draw on.
         """
         assert self.level is not None
         self.level.draw(screen)
         self.hud.draw(screen, self)
 
     def handle_event(self, event: pygame.event.Event) -> None:
-        """Transmet un événement clavier au niveau en cours.
+        """Forwards a keyboard event to the current level.
 
         Args:
-            event: événement reçu par la boucle principale.
+            event: event received by the main loop.
         """
         assert self.level is not None
         self.level.handle_event(event)

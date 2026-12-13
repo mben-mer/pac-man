@@ -1,16 +1,16 @@
-"""Highscores : chargement, validation et sauvegarde du top 10."""
+"""Highscores: loading, validation and saving of the top 10."""
 import json
 import sys
 from typing import TypeGuard
 
 
 class Highscores:
-    """Top 10 des scores (nom, score), chargé depuis un fichier JSON.
+    """Top 10 scores (name, score), loaded from a JSON file.
 
-    Le fichier attendu a la forme
-    {"highscores": [{"name": ..., "score": ...}]} (clé FILE_KEY).
-    Les entrées sont gardées dans self.entries, triées du plus grand
-    au plus petit score. Un même nom peut apparaître plusieurs fois.
+    The expected file looks like
+    {"highscores": [{"name": ..., "score": ...}]} (key FILE_KEY).
+    Entries are kept in self.entries, sorted from the highest to the
+    lowest score. The same name may appear several times.
     """
 
     FILE_KEY = "highscores"
@@ -19,10 +19,10 @@ class Highscores:
     MAX_SCORE = 99_999_999
 
     def __init__(self, path: str) -> None:
-        """Charge les highscores dès la création de l'objet.
+        """Loads the highscores as soon as the object is created.
 
         Args:
-            path: chemin du fichier JSON des highscores.
+            path: path of the highscores JSON file.
         """
         self.path: str = path
         self.entries: list[tuple[str, int]] = []
@@ -30,16 +30,16 @@ class Highscores:
 
     @staticmethod
     def is_valid_name(name: object) -> TypeGuard[str]:
-        """Indique si une valeur est un nom valide (lu ou tapé par le joueur).
+        """Tells whether a value is a valid name (read or typed).
 
-        Valide : une chaîne de NAME_MAX_LENGTH caractères au plus, faite
-        de lettres et chiffres ASCII et d'espaces, pas uniquement d'espaces.
+        Valid: a string of at most NAME_MAX_LENGTH characters, made of
+        ASCII letters, digits and spaces, not only spaces.
 
         Args:
-            name: valeur à vérifier, de n'importe quel type.
+            name: value to check, of any type.
 
         Returns:
-            True si c'est un nom valide (mypy sait alors que c'est une str).
+            True if it is a valid name (mypy then knows it is a str).
         """
         if isinstance(name, str):
             if not name.strip():
@@ -54,16 +54,16 @@ class Highscores:
 
     @staticmethod
     def _is_valid_score(score: object) -> TypeGuard[int]:
-        """Indique si une valeur est un score valide.
+        """Tells whether a value is a valid score.
 
-        Valide : un entier entre 0 et MAX_SCORE. Les booléens sont refusés
-        (en Python, True et False sont aussi des int).
+        Valid: an integer between 0 and MAX_SCORE. Booleans are refused
+        (in Python, True and False are also ints).
 
         Args:
-            score: valeur à vérifier, de n'importe quel type.
+            score: value to check, of any type.
 
         Returns:
-            True si c'est un score valide (mypy sait alors que c'est un int).
+            True if it is a valid score (mypy then knows it is an int).
         """
         if isinstance(score, int) and not isinstance(score, bool):
             if 0 <= score <= Highscores.MAX_SCORE:
@@ -71,21 +71,21 @@ class Highscores:
         return False
 
     def _sort_and_trim(self) -> None:
-        """Trie par score décroissant et garde les MAX_ENTRIES premières.
+        """Sorts by decreasing score and keeps the first MAX_ENTRIES.
 
-        Le tri est stable :
-        à score égal, l'entrée la plus ancienne reste devant.
+        The sort is stable: with equal scores, the oldest entry stays
+        first.
         """
         self.entries.sort(key=lambda entry: entry[1], reverse=True)
         self.entries = self.entries[:self.MAX_ENTRIES]
 
     def load(self) -> None:
-        """Lit le fichier et garde les 10 meilleures entrées valides.
+        """Reads the file and keeps the 10 best valid entries.
 
-        Ne plante jamais : un fichier absent laisse la liste vide sans
-        message ; un fichier illisible, un JSON invalide ou une mauvaise
-        forme laissent la liste vide avec un warning sur stderr. Une
-        entrée invalide (nom ou score) est ignorée, les autres sont gardées.
+        Never crashes: a missing file leaves the list empty without a
+        message; an unreadable file, invalid JSON or a wrong structure
+        leaves the list empty with a warning on stderr. An invalid entry
+        (name or score) is skipped, the others are kept.
         """
         try:
             with open(self.path) as file:
@@ -114,16 +114,16 @@ class Highscores:
         self._sort_and_trim()
 
     def add(self, name: str, score: int) -> None:
-        """Ajoute un score au classement, puis le retrie et le recoupe.
+        """Adds a score to the ranking, then sorts and trims it again.
 
-        Un score au-dessus de MAX_SCORE est plafonné (compteur d'arcade).
-        Une entrée invalide (nom ou score) est ignorée. Un score trop
-        faible pour le top est ajouté puis aussitôt retiré par la coupe.
-        Ne sauvegarde pas : appeler save() ensuite.
+        A score above MAX_SCORE is capped (arcade counter). An invalid
+        entry (name or score) is ignored. A score too low for the top is
+        added, then removed right away by the trim. Does not save: call
+        save() afterwards.
 
         Args:
-            name: nom du joueur.
-            score: score de la partie.
+            name: name of the player.
+            score: score of the game.
         """
         score = min(score, self.MAX_SCORE)
         if not (self.is_valid_name(name) and self._is_valid_score(score)):
@@ -132,10 +132,10 @@ class Highscores:
         self._sort_and_trim()
 
     def save(self) -> None:
-        """Écrit le classement dans le fichier JSON (créé s'il n'existe pas).
+        """Writes the ranking to the JSON file (created if missing).
 
-        Ne plante jamais : si l'écriture échoue (droits, disque plein,
-        chemin invalide), un warning est affiché sur stderr.
+        Never crashes: if writing fails (permissions, full disk, invalid
+        path), a warning is printed on stderr.
         """
         saved_entries = [{"name": name, "score": score}
                          for name, score in self.entries]

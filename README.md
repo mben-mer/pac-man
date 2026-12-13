@@ -114,7 +114,7 @@ builds for the system it runs on, so the package is built once per system.
   cheats, configuration keys, highscores).
 
 > **TODO before submission**: itch.io link (unlisted build) and Linux build.
-> See [`project_management/reste_a_faire.md`](project_management/reste_a_faire.md).
+> See [`project_management/remaining_work.md`](project_management/remaining_work.md).
 
 ## Configuration
 
@@ -379,7 +379,7 @@ How we worked:
 
 - **GitHub repository** shared by both members, and **to-do lists** in the
   repository to follow the tasks left (now in
-  [`project_management/reste_a_faire.md`](project_management/reste_a_faire.md)).
+  [`project_management/remaining_work.md`](project_management/remaining_work.md)).
 - **Workflow**: commit locally, `git fetch`, check conflicts with
   `git merge-tree`, `git pull --no-rebase`, run the game and `make lint` after
   every merge, then send the other person the list of changes.
@@ -396,7 +396,7 @@ Everything is in the project management folder,
 [`project_management/`](project_management/): planning (planned
 vs. done), organisation (task split, tools, Git method, use of AI),
 architecture, technical choices, problems and conflicts, risks, acceptance
-tests, review and remaining work. These documents are written in French.
+tests, review and remaining work.
 
 ## Resources
 
@@ -569,7 +569,7 @@ sur lequel il tourne : le paquet est donc construit une fois par système.
   règles, triches, clés de configuration, highscores).
 
 > **À FAIRE avant le rendu** : lien itch.io (build non listé) et build Linux.
-> Voir [`project_management/reste_a_faire.md`](project_management/reste_a_faire.md).
+> Voir [`project_management/remaining_work.md`](project_management/remaining_work.md).
 
 ## Configuration
 
@@ -853,7 +853,7 @@ Notre façon de travailler :
 
 - **Dépôt GitHub** partagé par les deux membres, et **listes de tâches** dans
   le dépôt pour suivre ce qui restait à faire (aujourd'hui dans
-  [`project_management/reste_a_faire.md`](project_management/reste_a_faire.md)).
+  [`project_management/remaining_work.md`](project_management/remaining_work.md)).
 - **Méthode** : commit en local, `git fetch`, vérification des conflits avec
   `git merge-tree`, `git pull --no-rebase`, lancement du jeu et `make lint`
   après chaque merge, puis envoi de la liste des changements à l'autre.
@@ -873,7 +873,7 @@ Tout est dans le dossier de gestion de projet,
 réalisé), organisation (répartition, outils, méthode Git, usage de l'IA),
 architecture, choix techniques, problèmes et conflits, risques, tests
 d'acceptation, bilan et reste à faire. Ces documents sont rédigés en
-français.
+anglais.
 
 ## Ressources
 

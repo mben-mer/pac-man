@@ -1,6 +1,6 @@
-"""Application : fenêtre, machine à états et boucle principale.
+"""Application: window, state machine and main loop.
 
-Lancée par pac-man.py, qui lui passe la configuration validée.
+Started by pac-man.py, which passes it the validated configuration.
 """
 import pygame
 from typing import Any
@@ -19,25 +19,24 @@ from .cheats import Cheats
 
 
 class App:
-    """Programme principal : crée la fenêtre,
-    les états et fait tourner la boucle.
+    """Main program: creates the window and the states, and runs the
+    loop.
     """
 
     def __init__(self, config_value: dict[str, Any]) -> None:
-        """Prépare l'application, sans encore ouvrir la fenêtre.
+        """Prepares the application, without opening the window yet.
 
         Args:
-            config_value: configuration validée (dico_game du parsing),
-                transmise à la partie.
+            config_value: validated configuration (dico_game from the
+                parser), passed on to the game.
         """
         self.param_game = config_value
 
     def run(self) -> None:
-        """Ouvre la fenêtre et fait tourner
-        la boucle principale à FPS images par seconde.
+        """Opens the window and runs the main loop at FPS frames per
+        second.
 
-        Rend la main quand la machine à états s'arrête
-        ou que la fenêtre est fermée.
+        Returns when the state machine stops or the window is closed.
         """
         pygame.init()
         window = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))

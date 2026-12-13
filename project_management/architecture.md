@@ -1,37 +1,38 @@
-# Architecture et points de contact
+# Architecture and contact points
 
-## Vue d'ensemble
+## Overview
 
 ```
 pac-man.py ── ConfigParser (config.json)
      │
-     └── App  (fenêtre, boucle à 60 images/s)
-          └── StateMachine  (écran actif)
-               ├── Menus : principal, instructions, highscores, pause, triche, fin
-               └── Game  (partie complète)
-                    └── Level  (un niveau à la fois)
-                         ├── labyrinthe (package mazegenerator)
-                         ├── pacgums / super-pacgums (sets de positions)
+     └── App  (window, loop at 60 frames/s)
+          └── StateMachine  (active screen)
+               ├── Menus: main, instructions, highscores, pause, cheats, end
+               └── Game  (whole game)
+                    └── Level  (one level at a time)
+                         ├── maze (mazegenerator package)
+                         ├── pac-gums / super pac-gums (sets of positions)
                          ├── PacMan
-                         └── Ghost ×4 : Chaser, Ambusher, Pincer, Patroller
-     Partagés : Screen / Image / Fonts (rendu), Highscores, Cheats, Hud
+                         └── Ghost ×4: Chaser, Ambusher, Pincer, Patroller
+     Shared: Screen / Image / Fonts (rendering), Highscores, Cheats, Hud
 ```
 
-## Points de contact entre nos deux parties
+## Contact points between our two parts
 
-| Contact | Qui fournit | Qui utilise | Accord |
+| Contact | Provided by | Used by | Agreement |
 |---|---|---|---|
-| Config validée (`dico_game`) | mben-mer | `Game`, `Level` | Toutes les clés présentes et valides, niveaux bornés à 14..28 (limite du rendu) |
-| `Image`, `Screen` | badekeul | Entités, `Level`, menus | Seul moyen de dessiner, pour respecter la règle MLX |
-| `level.gum`, `level.lives`, `level.score`, `time_left()` | mben-mer / badekeul | `Hud` | Lues à chaque image, jamais stockées |
-| `Cheats` | badekeul | `Level.update` | État lu à chaque image ; le niveau décide comment l'appliquer |
-| Fin de partie | `Game` | Écran de fin | `set_result(gagné, score)` puis changement d'écran |
-| `Highscores` | badekeul | Écrans des highscores et de fin, HUD | Un seul objet créé dans `App`, passé par référence |
+| Validated config (`dico_game`) | mben-mer | `Game`, `Level` | Every key present and valid, levels bounded to 14..28 (rendering limit) |
+| `Image`, `Screen` | badekeul | Entities, `Level`, menus | The only way to draw, to respect the MLX rule |
+| `level.gum`, `level.lives`, `level.score`, `time_left()` | mben-mer / badekeul | `Hud` | Read at each frame, never stored |
+| `Cheats` | badekeul | `Level.update` | State read at each frame; the level decides how to apply it |
+| End of game | `Game` | End screen | `set_result(won, score)`, then screen change |
+| `Highscores` | badekeul | Highscores and end screens, HUD | A single object created in `App`, passed by reference |
 
-## Règles suivies par les deux
+## Rules followed by both
 
-- Uniquement des fonctions pygame qui ont un équivalent MLX.
-- Tout le code dans des classes (pas de fonction au niveau du module).
-- Coordonnées `(x, y)` partout, `grid[y][x]` pour la grille.
-- Jamais de traceback : message clair et valeur par défaut, ou retour au menu.
-- flake8 et mypy propres avant chaque push.
+- Only pygame functions that have an MLX equivalent.
+- All the code in classes (no module-level functions).
+- `(x, y)` coordinates everywhere, `grid[y][x]` for the grid.
+- Never a traceback: a clear message and a default value, or back to the
+  menu.
+- Clean flake8 and mypy before each push.

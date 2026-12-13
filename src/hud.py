@@ -1,4 +1,4 @@
-"""HUD de la partie : deux panneaux latéraux avec les infos du joueur."""
+"""In-game HUD: two side panels with the player's information."""
 from typing import TYPE_CHECKING
 
 from .constants import HUD_PANEL_WIDTH, MENU_DIR, PACMAN_DIR, SCREEN_WIDTH
@@ -13,46 +13,46 @@ HUD_LEFT_FILE = f"{MENU_DIR}/hud_left.png"
 HUD_RIGHT_FILE = f"{MENU_DIR}/hud_right.png"
 LIFE_ICON_FILE = f"{PACMAN_DIR}-right/2.png"
 
-# centre horizontal de chaque panneau (pixels)
+# horizontal centre of each panel (pixels)
 LEFT_CENTER_X = HUD_PANEL_WIDTH // 2
 RIGHT_CENTER_X = SCREEN_WIDTH - HUD_PANEL_WIDTH // 2
 
-# haut de chaque valeur, 16 px sous le bas de son libellé dans l'image (pixels)
-# panneau gauche
+# top of each value, 16 px under the bottom of its label in the image (px)
+# left panel
 SCORE_Y = 72
 HIGHSCORE_Y = 168
 LIVES_Y = 264
-# panneau droit
+# right panel
 LEVEL_Y = 72
 TIME_Y = 168
 PACGUMS_Y = 264
 SUPER_Y = 296
 CHEAT_Y = 704
 
-# icônes de vie : 4 tiennent dans les 152 px utiles du panneau
+# life icons: 4 fit in the 152 usable pixels of the panel
 LIFE_ICON_SIZE = 24
 LIFE_ICON_GAP = 8
 MAX_LIFE_ICONS = 4
 
 
 class Hud:
-    """HUD affiché pendant la partie, dans les deux panneaux latéraux.
+    """HUD shown during the game, in the two side panels.
 
-    Les fonds (cadre et libellés) sont des images fixes ; seules les
-    valeurs sont écrites par le code, dans les zones laissées vides.
-    Le HUD ne garde pas la partie : il relit ses valeurs à chaque
-    draw(), elles sont donc toujours à jour.
+    The backgrounds (frame and labels) are fixed images; only the values
+    are written by the code, in the areas left empty. The HUD does not
+    keep the game: it reads its values again at each draw(), so they
+    are always up to date.
     """
 
     def __init__(self, fonts: Fonts,
                  highscores: Highscores,
                  cheats: Cheats) -> None:
-        """Charge une seule fois les images du HUD.
+        """Loads the HUD images once.
 
         Args:
-            fonts: polices du jeu (le HUD écrit en petite police).
-            highscores: meilleurs scores, pour afficher le record.
-            cheats: état du mode triche, pour afficher « CHEAT ON ».
+            fonts: fonts of the game (the HUD writes in the small font).
+            highscores: best scores, to show the record.
+            cheats: state of the cheat mode, to show "CHEAT ON".
         """
         self.fonts: Fonts = fonts
         self.highscores: Highscores = highscores
@@ -64,26 +64,27 @@ class Hud:
 
     def _draw_centered(self, screen: Screen, text: str,
                        center_x: int, y: int) -> None:
-        """Écrit un texte en petite police, centré horizontalement.
+        """Writes a text in the small font, centred horizontally.
 
         Args:
-            screen: écran (tableau de pixels) sur lequel dessiner.
-            text: texte à écrire.
-            center_x: abscisse du centre du texte (pixels).
-            y: ordonnée du haut du texte (pixels).
+            screen: screen (pixel buffer) to draw on.
+            text: text to write.
+            center_x: x of the centre of the text (pixels).
+            y: y of the top of the text (pixels).
         """
         text_width = self.fonts.small_text.text_width(text)
         x = center_x - (text_width // 2)
         self.fonts.small_text.draw_text(screen, text, x, y)
 
     def _draw_lives(self, screen: Screen, lives: int) -> None:
-        """Dessine une icône par vie, en rangée centrée dans le panneau gauche.
+        """Draws one icon per life, in a centred row in the left panel.
 
-        Au plus MAX_LIFE_ICONS icônes, pour ne pas déborder du cadre.
+        At most MAX_LIFE_ICONS icons, so as not to overflow the frame;
+        above that, one icon followed by "xN".
 
         Args:
-            screen: écran (tableau de pixels) sur lequel dessiner.
-            lives: vies restantes du joueur.
+            screen: screen (pixel buffer) to draw on.
+            lives: lives left to the player.
         """
         if lives <= MAX_LIFE_ICONS:
             width = lives * LIFE_ICON_SIZE + (lives - 1) * LIFE_ICON_GAP
@@ -103,30 +104,30 @@ class Hud:
             self.fonts.small_highlight.draw_text(screen, text, text_x, text_y)
 
     def _best_score(self) -> int:
-        """Renvoie le meilleur score enregistré.
+        """Returns the best saved score.
 
-        Les entrées étant triées du plus grand au plus petit score, le
-        record est la première.
+        Entries are sorted from the highest to the lowest score, so the
+        record is the first one.
 
         Returns:
-            Le meilleur score, ou 0 s'il n'y a encore aucun score.
+            The best score, or 0 if there is no score yet.
         """
         if not self.highscores.entries:
             return 0
         return self.highscores.entries[0][1]
 
     def draw(self, screen: Screen, game: "Game") -> None:
-        """Dessine les deux panneaux, puis les valeurs de la partie.
+        """Draws the two panels, then the values of the game.
 
-        À gauche le score, le record et les vies ; à droite le niveau
-        (« niveau actuel/nombre de niveaux »), le temps restant
-        (m:ss), les pacgums restantes, et « CHEAT ON » si au moins un
-        interrupteur de triche est activé. Le score affiché est plafonné
-        à MAX_SCORE, comme sur l'écran de fin et dans le classement.
+        On the left the score, the record and the lives; on the right
+        the level ("current level/number of levels"), the time left
+        (m:ss), the pac-gums left, and "CHEAT ON" if at least one cheat
+        toggle is on. The score shown is capped at MAX_SCORE, like on
+        the end screen and in the ranking.
 
         Args:
-            screen: écran (tableau de pixels) sur lequel dessiner.
-            game: partie en cours, dont on lit les valeurs à afficher.
+            screen: screen (pixel buffer) to draw on.
+            game: current game, whose values are read and shown.
         """
         assert game.level is not None
         screen.draw_image(self.left_panel, 0, 0)

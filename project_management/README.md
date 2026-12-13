@@ -1,17 +1,17 @@
-# Gestion de projet — Pac-Man
+# Project management — Pac-Man
 
-Ce dossier rassemble la gestion du projet du binôme **badekeul** et
-**mben-mer** : planning, organisation, choix, problèmes, risques, tests et
-bilan. Quand une partie ne concerne qu'un membre, son login est indiqué.
+This folder gathers the project management of the team **badekeul** and
+**mben-mer**: planning, organization, choices, problems, risks, tests and
+retrospective. When a part only concerns one member, their login is given.
 
-| Fichier | Contenu |
+| File | Content |
 |---|---|
-| [`planning.md`](planning.md) | Estimation, planning prévu, réalisé date par date, écarts |
-| [`organisation.md`](organisation.md) | Répartition des tâches (par domaine et par fichier), outils, méthode Git, usage de l'IA |
-| [`architecture.md`](architecture.md) | Modules, classes et points de contact entre nos deux parties |
-| [`choix_techniques.md`](choix_techniques.md) | Chaque choix, l'alternative écartée et la raison |
-| [`problemes_rencontres.md`](problemes_rencontres.md) | Bugs, blocages et conflits, avec leur solution |
-| [`risques.md`](risques.md) | Analyse des risques et mesures prises |
-| [`tests_acceptation.md`](tests_acceptation.md) | Plan de tests : fonctionnalités testées, bugs trouvés et corrigés |
-| [`bilan.md`](bilan.md) | Ce qui a marché, ce qu'on ferait autrement |
-| [`reste_a_faire.md`](reste_a_faire.md) | Ce qui reste avant le rendu |
+| [`planning.md`](planning.md) | Estimate, planned schedule, work done date by date, gaps |
+| [`organization.md`](organization.md) | Task split (by domain and by file), tools, Git method, use of AI |
+| [`architecture.md`](architecture.md) | Modules, classes and contact points between our two parts |
+| [`technical_choices.md`](technical_choices.md) | Each choice, the rejected alternative and the reason |
+| [`problems_and_solutions.md`](problems_and_solutions.md) | Bugs, blocking points and conflicts, with their solution |
+| [`risks.md`](risks.md) | Risk analysis and mitigations |
+| [`acceptance_tests.md`](acceptance_tests.md) | Test plan: features tested, bugs found and fixed |
+| [`retrospective.md`](retrospective.md) | What worked, what we would do differently |
+| [`remaining_work.md`](remaining_work.md) | What is left before submission |

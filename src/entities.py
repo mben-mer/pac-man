@@ -1,4 +1,4 @@
-"""Entités qui se déplacent dans le labyrinthe : Pac-Man et les fantômes."""
+"""Entities that move in the maze: Pac-Man and the ghosts."""
 import random
 from abc import ABC, abstractmethod
 from collections import deque
@@ -6,25 +6,25 @@ from .render import Screen, Image
 
 
 class Entity(ABC):
-    """Entité du labyrinthe :
-    avance de case en case et glisse entre deux cases.
+    """Entity of the maze: moves from cell to cell and slides between
+    two cells.
 
-    Sa position logique (x, y) est toujours une case entière de la grille ;
-    seul l'affichage la place entre deux cases pendant un pas.
+    Its logical position (x, y) is always a whole cell of the grid; only
+    the display places it between two cells during a step.
     """
     TOUCH_DISTANCE = 0.5
     MOVE_DELAY = 14
-    WALLS = {(0, -1): 1,    # nord
-             (1, 0): 2,     # est
-             (0, 1): 4,     # sud
-             (-1, 0): 8}    # ouest
+    WALLS = {(0, -1): 1,    # north
+             (1, 0): 2,     # east
+             (0, 1): 4,     # south
+             (-1, 0): 8}    # west
 
     def __init__(self, pos: tuple[int, int], image: Image) -> None:
-        """Place l'entité immobile sur une case.
+        """Places the entity, not moving, on a cell.
 
         Args:
-            pos: case de départ (x, y) dans la grille.
-            image: sprite de l'entité, déjà agrandi à la taille du labyrinthe.
+            pos: starting cell (x, y) in the grid.
+            image: sprite of the entity, already scaled to the maze.
         """
         self.x = pos[0]
         self.y = pos[1]
@@ -34,22 +34,22 @@ class Entity(ABC):
         self.move_timer = 0
 
     def respawn(self) -> None:
-        """Replace l'entité immobile sur sa case de départ."""
+        """Puts the entity back, not moving, on its start cell."""
         self.x = self.spawn_pos[0]
         self.y = self.spawn_pos[1]
         self.moving = (0, 0)
         self.move_timer = 0
 
     def can_move(self, dx: int, dy: int, grid: list[list[int]]) -> bool:
-        """Indique si aucun mur ne bloque la direction depuis la case actuelle.
+        """Tells whether no wall blocks the direction from the current cell.
 
         Args:
-            dx: direction horizontale (-1, 0 ou 1).
-            dy: direction verticale (-1, 0 ou 1).
-            grid: grille du labyrinthe, un entier de murs par case.
+            dx: horizontal direction (-1, 0 or 1).
+            dy: vertical direction (-1, 0 or 1).
+            grid: grid of the maze, one wall integer per cell.
 
         Returns:
-            True si le passage est libre, False s'il y a un mur.
+            True if the way is free, False if there is a wall.
         """
         wall = self.WALLS[(dx, dy)]
         if (grid[self.y][self.x] & wall) == 0:
@@ -58,24 +58,25 @@ class Entity(ABC):
 
     @abstractmethod
     def choose_step(self, grid: list[list[int]]) -> None:
-        """Décide de la direction du prochain pas (self.moving), à redéfinir.
+        """Decides the direction of the next step (self.moving), to
+        override.
 
-        Appelée quand l'entité est immobile ou arrive sur une case.
-        Doit mettre (0, 0) dans self.moving si l'entité ne bouge pas.
+        Called when the entity is not moving or reaches a cell. Must put
+        (0, 0) in self.moving if the entity does not move.
 
         Args:
-            grid: grille du labyrinthe.
+            grid: grid of the maze.
         """
         pass
 
     def update(self, grid: list[list[int]]) -> None:
-        """Fait avancer le pas en cours, une fois par image.
+        """Advances the current step, once per frame.
 
-        Un pas dure MOVE_DELAY images ; à la fin, l'entité arrive
-        sur la case suivante et décide aussitôt du pas suivant.
+        A step lasts MOVE_DELAY frames; at the end, the entity reaches
+        the next cell and decides the next step right away.
 
         Args:
-            grid: grille du labyrinthe.
+            grid: grid of the maze.
         """
         if self.moving == (0, 0):
             self.choose_step(grid)
@@ -88,53 +89,55 @@ class Entity(ABC):
             self.choose_step(grid)
 
     def screen_pos(self) -> tuple[float, float]:
-        """Renvoie la position réelle de l'entité, entre deux cases si besoin.
+        """Returns the real position of the entity, between two cells if
+        needed.
 
-        C'est la position dessinée à l'écran : la case logique, décalée
-        dans la direction du pas selon son avancement (move_timer).
+        It is the position drawn on the screen: the logical cell, shifted
+        in the direction of the step according to its progress
+        (move_timer).
 
         Returns:
-            Coordonnées (x, y) en cases, pouvant être non entières.
+            Coordinates (x, y) in cells, possibly not whole numbers.
         """
         progress = self.move_timer / self.MOVE_DELAY
         return (self.x + self.moving[0] * progress,
                 self.y + self.moving[1] * progress)
 
     def touches(self, other: "Entity") -> bool:
-        """Indique si cette entité touche une autre entité à l'écran.
+        """Tells whether this entity touches another one on the screen.
 
-        Compare les positions réelles (pas les cases logiques) : deux
-        entités qui se croisent ou se suivent se touchent dès que
-        l'écart entre elles passe sous TOUCH_DISTANCE.
+        Compares the real positions (not the logical cells): two entities
+        that cross or follow each other touch as soon as the gap between
+        them goes under TOUCH_DISTANCE.
 
         Args:
-            other: l'autre entité (par exemple un fantôme).
+            other: the other entity (for example a ghost).
 
         Returns:
-            True si les deux entités se touchent, False sinon.
+            True if the two entities touch, False otherwise.
         """
         x1, y1 = self.screen_pos()
         x2, y2 = other.screen_pos()
         return abs(x1 - x2) + abs(y1 - y2) < self.TOUCH_DISTANCE
 
     def current_image(self) -> Image:
-        """Renvoie l'image à dessiner maintenant, à redéfinir si elle change.
+        """Returns the image to draw now, to override if it changes.
 
         Returns:
-            Le sprite de l'entité.
+            The sprite of the entity.
         """
         return self.image
 
     def draw(self, screen: Screen, cell_size: int,
              x_offset: int, y_offset: int) -> None:
-        """Dessine le sprite de l'entité, centré dans sa case,
-        entre deux cases selon l'avancement du pas.
+        """Draws the sprite of the entity, centred in its cell, between
+        two cells according to the progress of the step.
 
         Args:
-            screen: écran (tableau de pixels) sur lequel dessiner.
-            cell_size: taille d'une case en pixels.
-            x_offset: position horizontale du labyrinthe dans l'écran.
-            y_offset: position verticale du labyrinthe dans l'écran.
+            screen: screen (pixel buffer) to draw on.
+            cell_size: size of a cell in pixels.
+            x_offset: horizontal position of the maze on the screen.
+            y_offset: vertical position of the maze on the screen.
         """
         image = self.current_image()
         progress = self.move_timer / self.MOVE_DELAY
@@ -142,32 +145,32 @@ class Entity(ABC):
         draw_y = self.y + self.moving[1] * progress
         x_start = round((draw_x * cell_size) + x_offset)
         y_start = round((draw_y * cell_size) + y_offset)
-        # la case est plus grande que le sprite :
-        #                                   on répartit l'espace libre autour
+        # the cell is larger than the sprite:
+        #                                   share the free space around it
         padding_x = (cell_size - image.width) // 2
         padding_y = (cell_size - image.height) // 2
         screen.draw_image(image, x_start + padding_x, y_start + padding_y)
 
 
 class PacMan(Entity):
-    """Pac-Man : entité pilotée au clavier.
+    """Pac-Man: entity controlled with the keyboard.
 
-    Il continue tout droit tant qu'aucun mur ne l'arrête et prend
-    le virage en attente dès que le passage est libre.
+    He keeps going straight as long as no wall stops him, and takes the
+    pending turn as soon as the way is free.
     """
 
-    DEFAULT_DIRECTION = (1, 0)   # regarde à droite tant qu'il n'a pas bougé
-    # ordre des images pendant un pas (indices dans la liste) : 1 → 2 → 3 → 2
+    DEFAULT_DIRECTION = (1, 0)   # faces right until he has moved
+    # order of the images during a step (indexes in the list): 1 → 2 → 3 → 2
     ANIMATION = (0, 1, 2, 1)
 
     def __init__(self, pos: tuple[int, int], images: dict[tuple[int, int],
                  list[Image]]) -> None:
-        """Place Pac-Man immobile sur une case.
+        """Places Pac-Man, not moving, on a cell.
 
         Args:
-            pos: case de départ (x, y) dans la grille.
-            images: pour chaque direction (dx, dy), ses images d'animation,
-                déjà à la taille du labyrinthe.
+            pos: starting cell (x, y) in the grid.
+            images: for each direction (dx, dy), its animation images,
+                already scaled to the maze.
         """
         super().__init__(pos, images[self.DEFAULT_DIRECTION][0])
         self.images = images
@@ -175,21 +178,22 @@ class PacMan(Entity):
         self.next_direction = (0, 0)
 
     def respawn(self) -> None:
-        """Replace Pac-Man sur sa case de départ et oublie ses directions."""
+        """Puts Pac-Man back on his start cell and forgets his directions."""
         super().respawn()
         self.direction = (0, 0)
         self.next_direction = (0, 0)
 
     def current_image(self) -> Image:
-        """Renvoie l'image d'animation tournée vers la direction de Pac-Man.
+        """Returns the animation image facing Pac-Man's direction.
 
-        L'image suit l'avancement du pas en cours (move_timer) : la bouche
-        s'ouvre et se ferme une fois par case. À l'arrêt, move_timer vaut 0,
-        donc il garde la première image. Il garde aussi la dernière direction
-        contre un mur, et regarde à droite tant qu'il n'a jamais bougé.
+        The image follows the progress of the current step (move_timer):
+        the mouth opens and closes once per cell. When stopped,
+        move_timer is 0, so he keeps the first image. He also keeps his
+        last direction against a wall, and faces right until he has ever
+        moved.
 
         Returns:
-            L'image correspondant à self.direction et au moment du pas.
+            The image matching self.direction and the moment of the step.
         """
         if self.direction == (0, 0):
             return self.image
@@ -197,13 +201,13 @@ class PacMan(Entity):
         return self.images[self.direction][self.ANIMATION[step]]
 
     def choose_step(self, grid: list[list[int]]) -> None:
-        """Décide de la direction du prochain pas (self.moving).
+        """Decides the direction of the next step (self.moving).
 
-        Essaie d'abord le virage en attente, sinon continue tout droit,
-        sinon s'arrête.
+        Tries the pending turn first, otherwise keeps going straight,
+        otherwise stops.
 
         Args:
-            grid: grille du labyrinthe.
+            grid: grid of the maze.
         """
         if self.next_direction != (0, 0):
             if self.can_move(self.next_direction[0],
@@ -219,37 +223,36 @@ class PacMan(Entity):
 
 
 class Ghost(Entity):
-    """Fantôme : va de case en case vers la case choisie par l'IA.
+    """Ghost: goes from cell to cell towards the cell chosen by the AI.
 
-    Classe abstraite : chaque sous-classe définit seulement sa cible
-    (choose_target). Le reste est commun à tous les fantômes : plus
-    court chemin vers la cible, mode mangeable (fuite, clignotement,
-    fin automatique) et attente dans son coin après un respawn, où il
-    clignote et ne peut pas toucher Pac-Man.
-    Toutes les durées sont en images (60 par seconde).
+    Abstract class: each subclass only defines its target
+    (choose_target). The rest is shared by all the ghosts: shortest path
+    to the target, edible mode (flee, blinking, automatic end) and
+    waiting in its corner after a respawn, where it blinks and cannot
+    touch Pac-Man. All the durations are in frames (60 per second).
     """
 
-    RES_DELAY = 300            # attente dans le coin après un respawn (5 s)
+    RES_DELAY = 300            # wait in the corner after a respawn (5 s)
     MOVE_DELAY = 24
     CLOSED_CELL = 15
-    EDIBLE_DURATION = 500      # durée totale du mode mangeable
-    BLINK_DURATION = 150       # dernières images : le fantôme clignote
-    BLINK_PERIOD = 10          # images entre deux changements d'image
+    EDIBLE_DURATION = 500      # total length of the edible mode
+    BLINK_DURATION = 150       # last frames: the ghost blinks
+    BLINK_PERIOD = 10          # frames between two image changes
 
     def __init__(self, pos: tuple[int, int],
                  image: Image, dim_image: Image, pacman: PacMan,
                  blue_image: Image, white_image: Image) -> None:
-        """Place le fantôme immobile sur une case.
+        """Places the ghost, not moving, on a cell.
 
         Args:
-            pos: case de départ (x, y) dans la grille.
-            image: sprite du fantôme, déjà agrandi à la taille du labyrinthe.
-            dim_image: version sombre du sprite, affichée en alternance
-                quand le fantôme attend dans son coin.
-            pacman: Pac-Man, dont le fantôme lit la position.
-            blue_image: sprite du fantôme quand il est mangeable.
-            white_image: sprite blanc, en alternance avec le bleu quand
-                le mode mangeable se termine.
+            pos: starting cell (x, y) in the grid.
+            image: sprite of the ghost, already scaled to the maze.
+            dim_image: dimmed sprite, shown in turn with the normal one
+                while the ghost waits in its corner.
+            pacman: Pac-Man, whose position the ghost reads.
+            blue_image: sprite of the ghost while it is edible.
+            white_image: white sprite, shown in turn with the blue one
+                when the edible mode is ending.
         """
         super().__init__(pos, image)
         self.pacman: PacMan = pacman
@@ -264,28 +267,28 @@ class Ghost(Entity):
         self.rng = random.Random()
 
     def increase_difficulty(self, index: int) -> None:
-        """Accélère le fantôme selon le niveau, sans descendre sous 16.
+        """Speeds the ghost up according to the level, never under 16.
 
-        Appelée une fois, à la création du fantôme (Level.__init__) :
-        un pas dure MOVE_DELAY - index images (24 au niveau 1, 23 au
-        niveau 2...), jamais moins de 16, pour rester plus lent que
-        Pac-Man (14). Repartir de Ghost.MOVE_DELAY, la valeur de la
-        classe, évite d'accumuler si elle est rappelée.
+        Called once, when the ghost is created (Level.__init__): a step
+        lasts MOVE_DELAY - index frames (24 at level 1, 23 at level 2...),
+        never fewer than 16, to stay slower than Pac-Man (14). Starting
+        again from Ghost.MOVE_DELAY, the class value, avoids adding up if
+        it is called again.
 
         Args:
-            index: index du niveau (0 pour le premier).
+            index: index of the level (0 for the first one).
         """
         self.MOVE_DELAY = max(16, Ghost.MOVE_DELAY - index)
 
     def update(self, grid: list[list[int]]) -> None:
-        """Fait avancer le mode mangeable et le pas en cours, une image.
+        """Advances the edible mode and the current step, by one frame.
 
-        Après un respawn, le fantôme attend RES_DELAY images dans son
-        coin avant de repartir. Un pas dure MOVE_DELAY images ; à la fin,
-        il arrive sur la case suivante et décide aussitôt du pas suivant.
+        After a respawn, the ghost waits RES_DELAY frames in its corner
+        before leaving again. A step lasts MOVE_DELAY frames; at the end,
+        it reaches the next cell and decides the next step right away.
 
         Args:
-            grid: grille du labyrinthe.
+            grid: grid of the maze.
         """
         self.update_edible()
         if self.is_respawn:
@@ -305,41 +308,41 @@ class Ghost(Entity):
             self.choose_step(grid)
 
     def respawn(self) -> None:
-        """Replace le fantôme dans son coin, où il attend RES_DELAY images."""
+        """Puts the ghost back in its corner to wait RES_DELAY frames."""
         super().respawn()
         self.is_respawn = True
         self.timer = 0
 
     def hold(self, frames: int) -> None:
-        """Fait attendre le fantôme sur place pendant un nombre d'images.
+        """Makes the ghost wait where it is for a number of frames.
 
-        Utilise la même attente qu'après un respawn : le compteur
-        démarre de façon à atteindre RES_DELAY après frames images.
+        Uses the same wait as after a respawn: the counter starts so that
+        it reaches RES_DELAY after `frames` frames.
 
         Args:
-            frames: nombre d'images d'attente (0 : il part tout de suite).
+            frames: number of frames to wait (0: it leaves right away).
         """
         self.is_respawn = frames > 0
         self.timer = self.RES_DELAY - frames
 
     def edible(self) -> None:
-        """Rend le fantôme mangeable pour EDIBLE_DURATION images.
+        """Makes the ghost edible for EDIBLE_DURATION frames.
 
-        Appelée à chaque super-pacgum : le mode repart depuis le début,
-        clignotement compris.
+        Called for each super pac-gum: the mode starts again from the
+        beginning, blinking included.
         """
         self.is_edible = True
         self.edible_timer = self.EDIBLE_DURATION
         self.image = self.blue_image
 
     def not_edible(self) -> None:
-        """Rend au fantôme son état et son image normaux."""
+        """Gives the ghost back its normal state and image."""
         self.is_edible = False
         self.edible_timer = 0
         self.image = self.copie_image
 
     def update_edible(self) -> None:
-        """Décompte le mode mangeable : clignotement à la fin, puis arrêt."""
+        """Counts down the edible mode: blinking at the end, then stop."""
         if not self.is_edible:
             return
         self.edible_timer -= 1
@@ -350,28 +353,28 @@ class Ghost(Entity):
             self.image = self.white_image if blink_on else self.blue_image
 
     def is_active(self) -> bool:
-        """Indique si le fantôme est en jeu (pas en attente dans son coin).
+        """Tells whether the ghost is in play (not waiting in its corner).
 
-        Un fantôme en attente ne peut ni toucher Pac-Man ni être mangé.
+        A waiting ghost can neither touch Pac-Man nor be eaten.
 
         Returns:
-            True si le fantôme est en jeu, False s'il attend.
+            True if the ghost is in play, False if it is waiting.
         """
         return not self.is_respawn
 
     def current_image(self) -> Image:
-        """Renvoie l'image à dessiner maintenant.
+        """Returns the image to draw now.
 
-        En attente dans son coin, un fantôme non mangeable alterne
-        toutes les BLINK_PERIOD images entre son sprite et sa version
-        sombre : il reste visible (même gelé par la triche) tout en
-        montrant qu'il est inactif. Un fantôme mangeable garde son
-        image bleue ou blanche, pour ne pas mélanger les deux signaux.
+        While waiting in its corner, a non-edible ghost switches every
+        BLINK_PERIOD frames between its sprite and its dimmed version:
+        it stays visible (even when frozen by the cheat) while showing
+        that it is inactive. An edible ghost keeps its blue or white
+        image, so as not to mix the two signals.
 
         Returns:
-            La version sombre une tranche sur deux pendant l'attente
-            d'un fantôme non mangeable, sinon l'image actuelle
-            (normale, bleue ou blanche).
+            The dimmed version every other period while a non-edible
+            ghost waits, otherwise the current image (normal, blue or
+            white).
         """
         if (self.is_respawn and not self.is_edible
                 and (self.timer // self.BLINK_PERIOD) % 2 == 1):
@@ -380,29 +383,28 @@ class Ghost(Entity):
 
     @abstractmethod
     def choose_target(self) -> tuple[int, int]:
-        """Renvoie la case visée par le fantôme, à redéfinir.
+        """Returns the cell targeted by the ghost, to override.
 
-        La case peut être hors de la grille ou fermée :
-        remind_target la corrige ensuite.
+        The cell may be outside the grid or closed: remind_target
+        corrects it afterwards.
 
         Returns:
-            Coordonnées (x, y) de la case visée.
+            Coordinates (x, y) of the target cell.
         """
 
     def remind_target(self, target: tuple[int, int],
                       grid: list[list[int]]) -> tuple[int, int]:
-        """Transforme une cible brute en case accessible du labyrinthe.
+        """Turns a raw target into a reachable cell of the maze.
 
-        La cible est d'abord ramenée dans la grille. Si elle tombe sur
-        une case fermée (le motif « 42 »), on prend la case libre
-        la plus proche.
+        The target is first brought back into the grid. If it falls on a
+        closed cell (the "42" pattern), the closest free cell is taken.
 
         Args:
-            target: case (x, y) choisie par choose_target, peut-être invalide.
-            grid: grille du labyrinthe, un entier de murs par case.
+            target: cell (x, y) chosen by choose_target, maybe invalid.
+            grid: grid of the maze, one wall integer per cell.
 
         Returns:
-            Une case (x, y) dans la grille et non fermée.
+            A cell (x, y) inside the grid and not closed.
         """
         height = len(grid)
         width = len(grid[0])
@@ -423,33 +425,33 @@ class Ghost(Entity):
 
     @staticmethod
     def is_valid_cell(x: int, y: int, width: int, height: int) -> bool:
-        """Indique si une case est dans la grille.
+        """Tells whether a cell is inside the grid.
 
         Args:
-            x: colonne de la case.
-            y: ligne de la case.
-            width: largeur de la grille (nombre de colonnes).
-            height: hauteur de la grille (nombre de lignes).
+            x: column of the cell.
+            y: row of the cell.
+            width: width of the grid (number of columns).
+            height: height of the grid (number of rows).
 
         Returns:
-            True si la case existe dans la grille, False sinon.
+            True if the cell exists in the grid, False otherwise.
         """
         return (0 <= x < width) and (0 <= y < height)
 
     def is_open(self, x: int, y: int,
                 grid: list[list[int]]) -> list[tuple[int, int]]:
-        """Liste les cases voisines accessibles depuis une case.
+        """Lists the neighbouring cells reachable from a cell.
 
-        Une voisine est accessible si elle est dans la grille et
-        qu'aucun mur ne sépare les deux cases.
+        A neighbour is reachable if it is inside the grid and no wall
+        separates the two cells.
 
         Args:
-            x: colonne de la case de départ.
-            y: ligne de la case de départ.
-            grid: grille du labyrinthe.
+            x: column of the start cell.
+            y: row of the start cell.
+            grid: grid of the maze.
 
         Returns:
-            Les cases voisines (x, y) atteignables en un pas.
+            The neighbouring cells (x, y) reachable in one step.
         """
         result: list[tuple[int, int]] = []
         w = len(grid[0])
@@ -463,15 +465,15 @@ class Ghost(Entity):
 
     def path_target(self, grid: list[list[int]],
                     target: tuple[int, int]) -> list[tuple[int, int]]:
-        """Cherche le plus court chemin du fantôme jusqu'à la cible (BFS).
+        """Looks for the shortest path from the ghost to the target (BFS).
 
         Args:
-            grid: grille du labyrinthe.
-            target: case (x, y) à atteindre.
+            grid: grid of the maze.
+            target: cell (x, y) to reach.
 
         Returns:
-            Les cases du chemin, de la case du fantôme à la cible
-            incluses ; une liste vide si la cible est inaccessible.
+            The cells of the path, from the ghost's cell to the target,
+            both included; an empty list if the target is unreachable.
         """
         start = (self.x, self.y)
         queue: deque[tuple[int, int]] = deque([start])
@@ -500,29 +502,29 @@ class Ghost(Entity):
 
     def free_directions(self,
                         grid: list[list[int]]) -> list[tuple[int, int]]:
-        """Liste les directions sans mur depuis la case actuelle.
+        """Lists the directions without a wall from the current cell.
 
         Args:
-            grid: grille du labyrinthe.
+            grid: grid of the maze.
 
         Returns:
-            Les directions (dx, dy) possibles.
+            The possible directions (dx, dy).
         """
         return [direction for direction in self.WALLS
                 if self.can_move(direction[0], direction[1], grid)]
 
     def flee_step(self, grid: list[list[int]]) -> tuple[int, int]:
-        """Choisit la direction qui éloigne le plus le fantôme de Pac-Man.
+        """Chooses the direction that takes the ghost furthest from Pac-Man.
 
-        Le demi-tour n'est pris que s'il n'y a pas d'autre choix, pour
-        éviter les allers-retours sur place. En cas d'égalité, le choix
-        se fait au hasard.
+        Turning back is only taken when there is no other choice, to
+        avoid going back and forth on the spot. In case of a tie, the
+        choice is random.
 
         Args:
-            grid: grille du labyrinthe.
+            grid: grid of the maze.
 
         Returns:
-            La direction (dx, dy) du prochain pas, (0, 0) si bloqué.
+            The direction (dx, dy) of the next step, (0, 0) if blocked.
         """
         directions = self.free_directions(grid)
         back = (-self.moving[0], -self.moving[1])
@@ -532,14 +534,15 @@ class Ghost(Entity):
             return (0, 0)
 
         def distance(direction: tuple[int, int]) -> int:
-            """Distance de Manhattan entre Pac-Man et la case voisine.
+            """Manhattan distance between Pac-Man and the neighbouring cell.
 
             Args:
-                direction: direction (dx, dy) testée depuis la case actuelle.
+                direction: direction (dx, dy) tried from the current cell.
 
             Returns:
-                Nombre de cases (en ligne droite, sans les murs) entre la
-                case voisine dans cette direction et Pac-Man.
+                Number of cells (in straight lines, ignoring walls)
+                between the neighbouring cell in this direction and
+                Pac-Man.
             """
             nx = self.x + direction[0]
             ny = self.y + direction[1]
@@ -550,15 +553,15 @@ class Ghost(Entity):
                                 if distance(direction) == best])
 
     def choose_step(self, grid: list[list[int]]) -> None:
-        """Décide de la direction du prochain pas (self.moving).
+        """Decides the direction of the next step (self.moving).
 
-        Mangeable, le fantôme fuit Pac-Man. Sinon, il suit le premier
-        pas du plus court chemin vers sa cible ; sans chemin, il prend
-        une direction libre au hasard ; déjà sur sa cible, il reste
-        immobile.
+        When edible, the ghost flees from Pac-Man. Otherwise, it follows
+        the first step of the shortest path to its target; with no path,
+        it takes a random free direction; already on its target, it does
+        not move.
 
         Args:
-            grid: grille du labyrinthe.
+            grid: grid of the maze.
         """
         if self.is_edible:
             self.moving = self.flee_step(grid)

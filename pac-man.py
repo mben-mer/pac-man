@@ -1,10 +1,10 @@
-"""Point d'entrée du jeu : python3 pac-man.py config.json.
+"""Entry point of the game: python3 pac-man.py config.json.
 
-Vérifie qu'il y a exactement un argument (le fichier de configuration),
-lit la configuration, puis lance la fenêtre du jeu.
+Checks that there is exactly one argument (the configuration file),
+reads the configuration, then opens the game window.
 
-Jeu packagé (PyInstaller) lancé sans argument, par exemple par un
-double-clic : le config.json placé à côté de l'exécutable est utilisé.
+Packaged game (PyInstaller) started without an argument, for example
+with a double-click: the config.json next to the executable is used.
 """
 import sys
 from pathlib import Path
@@ -18,7 +18,7 @@ import pygame
 if __name__ == "__main__":
     packaged = getattr(sys, "frozen", False)
     if packaged and len(sys.argv) == 1:
-        # double-clic : config.json à côté de l'exécutable
+        # double-click: config.json next to the executable
         config_file = str(Path(sys.executable).parent / "config.json")
     elif len(sys.argv) != 2:
         print("Usage: python3 pac-man.py config.json (exactly one argument)",

@@ -1,4 +1,4 @@
-"""Niveau en cours : labyrinthe, Pac-Man, fantômes et contacts."""
+"""Current level: maze, Pac-Man, ghosts and contacts."""
 import pygame
 import sys
 from mazegenerator import MazeGenerator
@@ -16,11 +16,11 @@ from .cheats import Cheats
 
 
 class Level(State):
-    """Un niveau : son labyrinthe, Pac-Man et les quatre fantômes.
+    """A level: its maze, Pac-Man and the four ghosts.
 
-    Recréé par la partie (Game) à chaque nouveau niveau. Il fait
-    avancer les entités, gère les contacts et compte les vies
-    restantes, que la partie relit à chaque image.
+    Created again by the game (Game) for each new level. It moves the
+    entities, handles the contacts and counts the lives left, which the
+    game reads again at each frame.
     """
     RELEASE_DELAYS = [60, 120, 240, 300]
     CLOSED_CELL = 15
@@ -47,29 +47,29 @@ class Level(State):
                  points_per_ghost: int, level_max_time: int, lives: int,
                  score: int, cheats: Cheats, maze: MazeGenerator,
                  index: int) -> None:
-        """Prépare le niveau et place les entités sur des cases libres.
+        """Prepares the level and places the entities on free cells.
 
-        Pac-Man part près du centre, chaque fantôme près d'un coin.
-        Les fantômes sont accélérés selon le niveau dès leur création.
+        Pac-Man starts near the centre, each ghost near a corner. The
+        ghosts are sped up according to the level when they are created.
 
         Args:
-            state_machine: machine à états du jeu (pour la pause).
-            nb_pacgum: nombre de pacgums du niveau (0 ou trop grand :
-                toutes les cases libres en ont une).
-            points_per_pacgum: points gagnés par pacgum.
-            points_per_super_pacgum: points gagnés par super-pacgum.
-            points_per_ghost: points gagnés par fantôme mangé.
-            level_max_time: temps maximal du niveau, en secondes.
-            lives: vies restantes de Pac-Man au début du niveau.
-            score: score de la partie au début du niveau.
-            cheats: état du mode triche, lu à chaque update.
-            maze: labyrinthe généré pour ce niveau.
-            index: index du niveau (0 pour le premier) : les fantômes
-                vont un peu plus vite à chaque niveau.
+            state_machine: state machine of the game (for the pause).
+            nb_pacgum: number of pac-gums in the level (None or too
+                large: every free cell gets one).
+            points_per_pacgum: points earned per pac-gum.
+            points_per_super_pacgum: points earned per super pac-gum.
+            points_per_ghost: points earned per eaten ghost.
+            level_max_time: time limit of the level, in seconds.
+            lives: Pac-Man's lives left at the start of the level.
+            score: score of the game at the start of the level.
+            cheats: state of the cheat mode, read at each update.
+            maze: maze generated for this level.
+            index: index of the level (0 for the first one): the ghosts
+                go a little faster at each level.
 
         Raises:
-            ValueError: si le labyrinthe est trop grand pour l'écran,
-                ou si aucune case n'est libre pour placer une entité.
+            ValueError: if the maze is too large for the screen, or if
+                no cell is free to place an entity.
         """
         super().__init__(state_machine)
         self.nb_pacgum = nb_pacgum
@@ -92,8 +92,8 @@ class Level(State):
         cell_size = min((MAZE_AREA_WIDTH - 1) // self.maze_width,
                         (MAZE_AREA_HEIGHT - 1) // self.maze_height)
         if cell_size < MIN_CELL_SIZE:
-            raise ValueError(f"labyrinthe {self.maze_width}x"
-                             f"{self.maze_height} trop grand pour l'écran")
+            raise ValueError(f"maze {self.maze_width}x"
+                             f"{self.maze_height} too large for the screen")
         self.cell_size: int = cell_size
 
         self.sprite_size: int = int(cell_size * SPRITE_CELL_RATIO)
@@ -135,7 +135,7 @@ class Level(State):
                             blue_ghost, white_ghost)
         pincer = Pincer(ghosts_spawn[2], ghost_images[2], ghost_dim_images[2],
                         self.pacman, chaser, blue_ghost, white_ghost)
-        # ronde du patrouilleur : les quatre coins, dans le sens horaire
+        # patrol of the patroller: the four corners, clockwise
         route = [(0, 0),
                  (self.maze_width - 1, 0),
                  (self.maze_width - 1, self.maze_height - 1),
@@ -156,16 +156,16 @@ class Level(State):
         self.construct_gum()
 
     def on_exit(self) -> None:
-        """Annule le virage en attente quand on quitte le jeu (pause, menu)."""
+        """Cancels the pending turn when leaving the game (pause, menu)."""
         self.pacman.next_direction = (0, 0)
 
     def handle_event(self, event: pygame.event.Event) -> None:
-        """Gère la pause (Échap) et les virages de Pac-Man.
+        """Handles the pause (Esc) and Pac-Man's turns.
 
-        Un virage reste en attente tant que sa touche est enfoncée.
+        A turn stays pending as long as its key is held down.
 
         Args:
-            event: événement reçu par la boucle principale.
+            event: event received by the main loop.
         """
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_ESCAPE:
@@ -179,17 +179,17 @@ class Level(State):
                     self.pacman.next_direction = (0, 0)
 
     def construct_supergum(self) -> None:
-        """Pose une super-pacgum dans chacun des quatre coins."""
+        """Places a super pac-gum in each of the four corners."""
         self.super_gum = set(self.corners)
 
     def cell_for_gum(self) -> list[tuple[int, int]]:
-        """Liste les cases où une pacgum peut être posée.
+        """Lists the cells where a pac-gum can be placed.
 
-        Sont exclues : les cases fermées (le « 42 »), les coins des
-        super-pacgums et la case de départ de Pac-Man.
+        Excluded: closed cells (the "42"), the super pac-gum corners and
+        Pac-Man's start cell.
 
         Returns:
-            Les cases (x, y) disponibles.
+            The available cells (x, y).
         """
         pacman = (self.pacman.x, self.pacman.y)
         cells: list[tuple[int, int]] = []
@@ -203,10 +203,10 @@ class Level(State):
         return cells
 
     def construct_gum(self) -> None:
-        """Pose les super-pacgums, puis nb_pacgum pacgums au hasard.
+        """Places the super pac-gums, then nb_pacgum random pac-gums.
 
-        Si le niveau n'a pas assez de cases libres, toutes les cases
-        disponibles reçoivent une pacgum et un message le signale.
+        If the level does not have enough free cells, every available
+        cell gets a pac-gum and a message says so.
         """
         self.construct_supergum()
         cells = self.cell_for_gum()
@@ -224,7 +224,7 @@ class Level(State):
         self.gum = set(self.rand.sample(cells, count))
 
     def eat_gums(self) -> None:
-        """Mange la pacgum ou la super-pacgum de la case de Pac-Man."""
+        """Eats the pac-gum or super pac-gum on Pac-Man's cell."""
         pos = (self.pacman.x, self.pacman.y)
         if pos in self.gum:
             self.score += self.points_per_pacgum
@@ -238,80 +238,78 @@ class Level(State):
             self.end = True
 
     def eat_ghost(self, ghost: Ghost) -> None:
-        """Mange un fantôme : il retourne dans son coin.
+        """Eats a ghost: it goes back to its corner.
 
-        Ghost.respawn le replace dans son coin, où il attend RES_DELAY
-        images avant de repartir.
+        Ghost.respawn puts it back in its corner, where it waits
+        RES_DELAY frames before leaving again.
 
         Args:
-            ghost: le fantôme mangeable touché par Pac-Man.
+            ghost: the edible ghost touched by Pac-Man.
         """
         self.score += self.points_per_ghost
         ghost.not_edible()
         ghost.respawn()
 
     def release_ghosts(self) -> None:
-        """Fait partir les fantômes l'un après l'autre (RELEASE_DELAYS).
+        """Releases the ghosts one after the other (RELEASE_DELAYS).
 
-        Au début du niveau et après la perte d'une vie, le joueur a
-        ainsi le temps de s'organiser avant que tous les fantômes
-        soient en chasse.
+        At the start of the level and after a life is lost, the player
+        thus has time to get ready before every ghost is chasing.
         """
         for ghost, delay in zip(self.ghosts, self.RELEASE_DELAYS):
             ghost.hold(delay)
 
     def respawn_all_ghosts(self) -> None:
-        """Replace les fantômes non mangeables, puis les relâche un à un."""
+        """Puts the non-edible ghosts back, then releases them one by one."""
         for ghost in self.ghosts:
             if not ghost.is_edible:
                 ghost.respawn()
         self.release_ghosts()
 
     def time_left(self) -> int:
-        """Renvoie le temps restant du niveau, pour l'affichage.
+        """Returns the time left in the level, for display.
 
-        Arrondi au supérieur : le chrono affiche level_max_time au
-        départ et n'affiche 0 qu'une fois le temps vraiment écoulé.
+        Rounded up: the timer shows level_max_time at the start and only
+        shows 0 once the time is really over.
 
         Returns:
-            Le temps restant, en secondes.
+            The time left, in seconds.
         """
         return (self.frame_left + FPS - 1) // FPS
 
     def reset_timer(self) -> None:
-        """Remet le chrono du niveau à level_max_time secondes.
+        """Resets the level timer to level_max_time seconds.
 
-        Le chrono est compté en images : update() est appelé FPS fois
-        par seconde et ne l'est plus pendant la pause, qui arrête
-        donc le chrono sans rien faire de plus.
+        The timer is counted in frames: update() is called FPS times per
+        second and not at all during the pause, which therefore stops
+        the timer without anything more.
         """
         self.frame_left = self.level_max_time * FPS
 
     def lose_life(self) -> None:
-        """Retire une vie et replace tout le monde sur sa case de départ.
+        """Removes a life and puts everyone back on their start cell.
 
-        Les pacgums déjà mangées le restent. La partie (Game) relit
-        les vies et gère le game over quand il n'en reste plus.
+        Pac-gums already eaten stay eaten. The game (Game) reads the
+        lives again and handles the game over when none are left.
         """
         self.lives -= 1
         self.pacman.respawn()
         self.respawn_all_ghosts()
 
     def update(self) -> None:
-        """Fait avancer le chrono, Pac-Man et les fantômes,
-        puis gère les contacts.
+        """Advances the timer, Pac-Man and the ghosts, then handles the
+        contacts.
 
-        Temps écoulé : une vie est perdue, tout le monde est replacé et
-        le chrono repart ; rien d'autre ne bouge pendant cette image.
-        Une pacgum mangée rapporte ses points ; le niveau est fini
-        (self.end) quand il n'en reste plus. Un contact avec un
-        fantôme retire une vie et replace tout le monde, sans
-        redonner de temps.
+        Time over: a life is lost, everyone is put back and the timer
+        restarts; nothing else moves during this frame. An eaten pac-gum
+        gives its points; the level is finished (self.end) when none is
+        left. A contact with a ghost removes a life and puts everyone
+        back, without giving time back.
 
-        Triche : infinite_time fige le chrono, speed fait avancer
-        Pac-Man SPEED_MULTIPLIER fois par image, freeze_ghosts fige
-        les fantômes, invincible ignore leurs contacts (seulement eux :
-        la fin du chrono fait toujours perdre une vie).
+        Cheats: infinite_time freezes the timer, speed moves Pac-Man
+        SPEED_MULTIPLIER times per frame, freeze_ghosts freezes the
+        ghosts, invincible ignores their contacts (only theirs: the end
+        of the timer still costs a life).
         """
 
         if not self.cheats.infinite_time:
@@ -340,18 +338,18 @@ class Level(State):
                 break
 
     def find_spawn(self, pos: tuple[int, int]) -> tuple[int, int]:
-        """Cherche la case libre la plus proche d'un point du labyrinthe.
+        """Looks for the free cell closest to a point of the maze.
 
-        Les cases fermées (celles du « 42 ») sont ignorées.
+        Closed cells (those of the "42") are ignored.
 
         Args:
-            pos: case (x, y) d'où part la recherche.
+            pos: cell (x, y) where the search starts.
 
         Returns:
-            Coordonnées (x, y) de la case trouvée, dans la grille.
+            Coordinates (x, y) of the cell found, in the grid.
 
         Raises:
-            ValueError: si aucune case du labyrinthe n'est libre.
+            ValueError: if no cell of the maze is free.
         """
         for distance in range(max(self.maze_width, self.maze_height)):
             for dy in range(-distance, distance + 1):
@@ -363,16 +361,16 @@ class Level(State):
                         continue
                     if self.maze_grid[y][x] != self.CLOSED_CELL:
                         return (x, y)
-        raise ValueError("aucune case libre pour faire spawn une entité")
+        raise ValueError("no free cell to spawn an entity")
 
     def draw_gum(self, screen: Screen, pos: tuple[int, int],
                  image: Image) -> None:
-        """Dessine une pacgum, centrée dans sa case.
+        """Draws a pac-gum, centred in its cell.
 
         Args:
-            screen: écran (tableau de pixels) sur lequel dessiner.
-            pos: case (x, y) de la pacgum.
-            image: sprite de la pacgum ou de la super-pacgum.
+            screen: screen (pixel buffer) to draw on.
+            pos: cell (x, y) of the pac-gum.
+            image: sprite of the pac-gum or of the super pac-gum.
         """
         x_start = pos[0] * self.cell_size + self.x_offset
         y_start = pos[1] * self.cell_size + self.y_offset
@@ -381,10 +379,10 @@ class Level(State):
         screen.draw_image(image, x_start + padding_x, y_start + padding_y)
 
     def draw(self, screen: Screen) -> None:
-        """Dessine les murs, centrés dans l'écran, puis les entités.
+        """Draws the walls, centred on the screen, then the entities.
 
         Args:
-            screen: écran (tableau de pixels) sur lequel dessiner.
+            screen: screen (pixel buffer) to draw on.
         """
         cell_size = self.cell_size
         x_offset = self.x_offset
@@ -397,16 +395,16 @@ class Level(State):
                 y_start = (y * cell_size) + y_offset
                 y_end = y_start + cell_size
                 grid_value = self.maze_grid[y][x]
-                if grid_value & 1:      # nord
+                if grid_value & 1:      # north
                     screen.draw_line((x_start, y_start), (x_end, y_start),
                                      DARK_BLUE)
-                if grid_value & 4:      # sud
+                if grid_value & 4:      # south
                     screen.draw_line((x_start, y_end), (x_end, y_end),
                                      DARK_BLUE)
-                if grid_value & 2:      # est
+                if grid_value & 2:      # east
                     screen.draw_line((x_end, y_start), (x_end, y_end),
                                      DARK_BLUE)
-                if grid_value & 8:      # ouest
+                if grid_value & 8:      # west
                     screen.draw_line((x_start, y_start), (x_start, y_end),
                                      DARK_BLUE)
 

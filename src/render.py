@@ -1,23 +1,21 @@
-"""Couche d'affichage :
-seul module autorisé à utiliser pygame pour dessiner.
-"""
+"""Display layer: the only module allowed to use pygame to draw."""
 import pygame
 
 
 class Image:
-    """Image chargée depuis un fichier, prête à être dessinée sur un Screen.
+    """Image loaded from a file, ready to be drawn on a Screen.
 
-    Garde ses pixels en RGB et, pour chaque ligne, les morceaux
-    non transparents (spans) à recopier.
+    Keeps its pixels in RGB and, for each row, the non-transparent
+    pieces (spans) to copy.
     """
 
     def __init__(self, path: str, size: tuple[int, int] | None = None) -> None:
-        """Charge une image et la redimensionne si besoin.
+        """Loads an image and resizes it if needed.
 
         Args:
-            path: chemin du fichier image (PNG).
-            size: taille voulue (largeur, hauteur) en pixels,
-                ou None pour garder la taille d'origine.
+            path: path of the image file (PNG).
+            size: wanted size (width, height) in pixels, or None to keep
+                the original size.
         """
         try:
             surface = pygame.image.load(path)
@@ -29,8 +27,8 @@ class Image:
         self.pixels = pygame.image.tobytes(surface, "RGBA")
         self.rgb_pixels = pygame.image.tobytes(surface, "RGB")
         if size is not None and size != (self.width, self.height):
-            # redimensionner AVANT de changer width / height :
-            #                          _resize_pixels lit la taille d'origine
+            # resize BEFORE changing width / height:
+            #                          _resize_pixels reads the original size
             self.pixels = self._resize_pixels(self.pixels, 4, size[0], size[1])
             self.rgb_pixels = self._resize_pixels(self.rgb_pixels, 3,
                                                   size[0], size[1])
@@ -54,22 +52,21 @@ class Image:
 
     def _resize_pixels(self, pixels: bytes, bytes_per_pixel: int,
                        new_width: int, new_height: int) -> bytes:
-        """Redimensionne des pixels au plus proche voisin,
-        à n'importe quelle taille.
+        """Resizes pixels with nearest neighbour, to any size.
 
-        Chaque pixel de la nouvelle image recopie le pixel d'origine
-        qui tombe au même endroit, en proportion.
-        Utilise self.width et self.height, qui doivent encore être
-        la taille d'origine au moment de l'appel.
+        Each pixel of the new image copies the original pixel that falls
+        at the same place, in proportion. Uses self.width and
+        self.height, which must still be the original size when called.
 
         Args:
-            pixels: pixels de l'image, rangés ligne par ligne.
-            bytes_per_pixel: nombre d'octets par pixel (3 en RGB, 4 en RGBA).
-            new_width: largeur voulue en pixels.
-            new_height: hauteur voulue en pixels.
+            pixels: pixels of the image, stored row by row.
+            bytes_per_pixel: number of bytes per pixel (3 in RGB, 4 in
+                RGBA).
+            new_width: wanted width in pixels.
+            new_height: wanted height in pixels.
 
         Returns:
-            Pixels de l'image redimensionnée, de taille new_width x new_height.
+            Pixels of the resized image, of size new_width x new_height.
         """
         resized = bytearray()
         for new_y in range(new_height):
@@ -84,19 +81,19 @@ class Image:
 
 
 class Screen:
-    """Image de la taille de la fenêtre, sur laquelle tout le jeu dessine.
+    """Image the size of the window, on which the whole game draws.
 
-    Les pixels sont rangés ligne par ligne dans un bytearray, 3 octets
-    (R, G, B) par pixel. On dessine dedans, puis put_to_window()
-    l'affiche, comme une image MLX (mlx_new_image).
+    Pixels are stored row by row in a bytearray, 3 bytes (R, G, B) per
+    pixel. Everything is drawn into it, then put_to_window() shows it,
+    like an MLX image (mlx_new_image).
     """
 
     def __init__(self, width: int, height: int) -> None:
-        """Crée un écran entièrement noir.
+        """Creates a fully black screen.
 
         Args:
-            width: largeur en pixels.
-            height: hauteur en pixels.
+            width: width in pixels.
+            height: height in pixels.
         """
         self.width = width
         self.height = height
@@ -104,20 +101,19 @@ class Screen:
         self.pixel_array = bytearray((width * height) * self.bytes_per_pixel)
 
     def fill(self, color: tuple[int, int, int]) -> None:
-        """Remplit tout l'écran d'une couleur.
+        """Fills the whole screen with a colour.
 
         Args:
-            color: couleur (R, G, B).
+            color: colour (R, G, B).
         """
         pixel = bytes(color)
         self.pixel_array[:] = pixel * (self.width * self.height)
 
     def put_to_window(self, window: pygame.Surface) -> None:
-        """Affiche l'écran dans la fenêtre
-        (équivalent de mlx_put_image_to_window).
+        """Shows the screen in the window (like mlx_put_image_to_window).
 
         Args:
-            window: fenêtre pygame renvoyée par pygame.display.set_mode().
+            window: pygame window returned by pygame.display.set_mode().
         """
         image = pygame.image.frombuffer(self.pixel_array, (self.width,
                                                            self.height), "RGB")
@@ -126,17 +122,17 @@ class Screen:
 
     def draw_rect(self, x: int, y: int, width: int, height: int,
                   color: tuple[int, int, int]) -> None:
-        """Dessine un rectangle plein.
+        """Draws a filled rectangle.
 
-        La partie qui sort de l'écran est coupée ; un rectangle
-        entièrement hors de l'écran n'est pas dessiné.
+        The part outside the screen is cut; a rectangle fully outside the
+        screen is not drawn.
 
         Args:
-            x: bord gauche, en pixels.
-            y: bord haut, en pixels.
-            width: largeur en pixels.
-            height: hauteur en pixels.
-            color: couleur (R, G, B).
+            x: left edge, in pixels.
+            y: top edge, in pixels.
+            width: width in pixels.
+            height: height in pixels.
+            color: colour (R, G, B).
         """
         left = max(0, x)
         right = min(x + width, self.width)
@@ -152,18 +148,18 @@ class Screen:
 
     def draw_line(self, start: tuple[float, float], end: tuple[float, float],
                   color: tuple[int, int, int]) -> None:
-        """Dessine une ligne d'1 pixel, horizontale ou verticale.
+        """Draws a 1-pixel line, horizontal or vertical.
 
-        Les coordonnées sont arrondies au pixel le plus proche
-        et les deux extrémités sont incluses.
+        Coordinates are rounded to the nearest pixel and both ends are
+        included.
 
         Args:
-            start: point de départ (x, y).
-            end: point d'arrivée (x, y).
-            color: couleur (R, G, B).
+            start: start point (x, y).
+            end: end point (x, y).
+            color: colour (R, G, B).
 
         Raises:
-            ValueError: si la ligne n'est ni horizontale ni verticale.
+            ValueError: if the line is neither horizontal nor vertical.
         """
         x_start = round(start[0])
         y_start = round(start[1])
@@ -179,15 +175,15 @@ class Screen:
             raise ValueError("diagonal line not supported.")
 
     def draw_image(self, image: Image, x: int, y: int) -> None:
-        """Recopie une image sur l'écran, sans ses pixels transparents.
+        """Copies an image onto the screen, without its transparent pixels.
 
-        Seuls les morceaux non transparents de chaque ligne (image.spans)
-        sont recopiés. La partie qui sort de l'écran est coupée.
+        Only the non-transparent pieces of each row (image.spans) are
+        copied. The part outside the screen is cut.
 
         Args:
-            image: image à dessiner.
-            x: bord gauche de l'image, en pixels.
-            y: bord haut de l'image, en pixels.
+            image: image to draw.
+            x: left edge of the image, in pixels.
+            y: top edge of the image, in pixels.
         """
         for row in range(image.height):
             if y + row < 0 or y + row >= self.height:
@@ -208,21 +204,24 @@ class Screen:
                         src_x: int, src_y: int,
                         width: int, height: int,
                         x: int, y: int) -> None:
-        """Recopie un rectangle d'une image sur l'écran, sans la transparence.
+        """Copies a rectangle of an image onto the screen, without
+        transparency.
 
-        Seule la partie de l'image comprise entre (src_x, src_y) et
-        (src_x + width, src_y + height) est dessinée : les spans de chaque
-        ligne sont coupés au rectangle, puis aux bords de l'écran.
-        Sert par exemple à dessiner une seule lettre de la planche d'une Font.
+        Only the part of the image between (src_x, src_y) and
+        (src_x + width, src_y + height) is drawn: the spans of each row
+        are cut to the rectangle, then to the edges of the screen. Used
+        for example to draw a single letter of a Font sheet.
 
         Args:
-            image: image source (par exemple la planche de la police).
-            src_x: bord gauche du rectangle dans l'image, en pixels.
-            src_y: bord haut du rectangle dans l'image, en pixels.
-            width: largeur du rectangle, en pixels.
-            height: hauteur du rectangle, en pixels.
-            x: où poser le bord gauche du rectangle sur l'écran, en pixels.
-            y: où poser le bord haut du rectangle sur l'écran, en pixels.
+            image: source image (for example the font sheet).
+            src_x: left edge of the rectangle in the image, in pixels.
+            src_y: top edge of the rectangle in the image, in pixels.
+            width: width of the rectangle, in pixels.
+            height: height of the rectangle, in pixels.
+            x: where to put the left edge of the rectangle on the screen,
+                in pixels.
+            y: where to put the top edge of the rectangle on the screen,
+                in pixels.
         """
         for row in range(height):
             if y + row < 0 or y + row >= self.height:
@@ -244,30 +243,30 @@ class Screen:
 
 
 class Font:
-    """Police bitmap : écrit du texte à partir d'une planche de caractères.
+    """Bitmap font: writes text from a sheet of characters.
 
-    La planche contient les caractères ASCII FIRST_CHAR à LAST_CHAR dans
-    l'ordre, en COLUMNS x ROWS cases carrées de CELL pixels, sur fond
-    transparent. Les couleurs de la planche sont recopiées telles quelles :
-    une planche colorée donne un texte coloré. Une Font correspond à une
-    seule taille de texte.
+    The sheet holds the ASCII characters FIRST_CHAR to LAST_CHAR in
+    order, in COLUMNS x ROWS square cells of CELL pixels, on a
+    transparent background. The colours of the sheet are copied as they
+    are: a coloured sheet gives coloured text. One Font is one text
+    size.
     """
 
-    FIRST_CHAR = 32   # premier caractère de la planche (l'espace)
-    LAST_CHAR = 126   # dernier caractère de la planche (~)
-    COLUMNS = 16      # nombre de cases par rangée
-    ROWS = 6          # nombre de rangées
-    CELL = 16         # taille d'une case dans le fichier, en pixels
+    FIRST_CHAR = 32   # first character of the sheet (space)
+    LAST_CHAR = 126   # last character of the sheet (~)
+    COLUMNS = 16      # number of cells per row
+    ROWS = 6          # number of rows
+    CELL = 16         # size of a cell in the file, in pixels
 
     def __init__(self, path: str, scale: int) -> None:
-        """Charge la planche une seule fois, déjà agrandie.
+        """Loads the sheet once, already scaled up.
 
-        Chaque pixel de la planche devient un carré de scale x scale,
-        donc le texte reste net.
+        Each pixel of the sheet becomes a scale x scale square, so the
+        text stays sharp.
 
         Args:
-            path: chemin de la planche de caractères (PNG).
-            scale: facteur d'agrandissement (1 = taille du fichier).
+            path: path of the character sheet (PNG).
+            scale: scale factor (1 = size of the file).
         """
         width = self.COLUMNS * self.CELL * scale
         height = self.ROWS * self.CELL * scale
@@ -275,27 +274,27 @@ class Font:
         self.cell = self.CELL * scale
 
     def text_width(self, text: str) -> int:
-        """Donne la largeur d'un texte une fois dessiné, pour le centrer.
+        """Gives the width of a text once drawn, to centre it.
 
         Args:
-            text: texte à mesurer.
+            text: text to measure.
 
         Returns:
-            Largeur en pixels (toutes les cases ont la même largeur).
+            Width in pixels (all the cells have the same width).
         """
         return len(text) * self.cell
 
     def draw_text(self, screen: Screen, text: str, x: int, y: int) -> None:
-        """Écrit un texte sur l'écran, lettre par lettre, de gauche à droite.
+        """Writes a text on the screen, letter by letter, left to right.
 
-        Un caractère absent de la planche (par exemple « é ») est
-        remplacé par « ? » au lieu de faire planter le jeu.
+        A character missing from the sheet (for example "é") is replaced
+        by "?" instead of crashing the game.
 
         Args:
-            screen: écran sur lequel écrire.
-            text: texte à écrire.
-            x: bord gauche du texte sur l'écran, en pixels.
-            y: bord haut du texte sur l'écran, en pixels.
+            screen: screen to write on.
+            text: text to write.
+            x: left edge of the text on the screen, in pixels.
+            y: top edge of the text on the screen, in pixels.
         """
         for i, char in enumerate(text):
             if not self.FIRST_CHAR <= ord(char) <= self.LAST_CHAR:

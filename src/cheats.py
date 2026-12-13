@@ -1,21 +1,21 @@
-"""État du mode triche, partagé par le menu triche, le HUD et la partie."""
+"""State of the cheat mode, shared by the cheat menu, the HUD and the game."""
 
 
 class Cheats:
-    """Garde l'état du mode triche, sans rien dessiner ni appliquer.
+    """Keeps the state of the cheat mode, without drawing or applying it.
 
-    Créé une seule fois (dans App) et partagé : le menu triche le
-    modifie, le HUD et la partie (Game, Level) le lisent.
+    Created once (in App) and shared: the cheat menu changes it, the HUD
+    and the game (Game, Level) read it.
 
-    Deux sortes de cheats :
-    - les interrupteurs (invincible, freeze_ghosts, speed,
-      infinite_time) restent actifs tant qu'on ne les désactive pas ;
-    - les demandes (extra_lives, skip_level) sont ponctuelles : la
-      partie les applique, puis les remet à zéro.
+    Two kinds of cheats:
+    - toggles (invincible, freeze_ghosts, speed, infinite_time) stay
+      on until they are turned off;
+    - requests (extra_lives, skip_level) are one-shot: the game applies
+      them, then resets them.
     """
 
     def __init__(self) -> None:
-        """Démarre avec tous les cheats désactivés et aucune demande."""
+        """Starts with every cheat turned off and no request."""
         self.invincible: bool = False
         self.freeze_ghosts: bool = False
         self.speed: bool = False
@@ -24,14 +24,13 @@ class Cheats:
         self.extra_lives: int = 0
 
     def any_active(self) -> bool:
-        """Indique si au moins un interrupteur est activé.
+        """Tells whether at least one toggle is on.
 
-        Les demandes ne comptent pas : elles sont remises à zéro dès
-        qu'elles sont appliquées, elles ne resteraient visibles
-        qu'une image.
+        Requests do not count: they are reset as soon as they are
+        applied, so they would only be visible for one frame.
 
         Returns:
-            True si au moins un interrupteur est activé, False sinon.
+            True if at least one toggle is on, False otherwise.
         """
         return any([self.invincible,
                     self.freeze_ghosts,

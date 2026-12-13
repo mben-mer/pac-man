@@ -1,66 +1,66 @@
-# Planning : prévu et réalisé
+# Planning: planned and done
 
-## Estimation initiale (25 octobre, mben-mer)
+## Initial estimate (25 October, mben-mer)
 
-À partir du sujet, le projet a été estimé à **3 à 4 semaines à deux à plein
-temps**, ou **5 à 7 semaines à temps partiel** (environ 30 à 40
-jours-personne).
+From the subject, the project was estimated at **3 to 4 weeks for two people
+full time**, or **5 to 7 weeks part time** (about 30 to 40 person-days).
 
-## Planning prévu
+## Planned schedule
 
-| Semaine | Objectif | Responsable |
+| Week | Goal | Owner |
 |---|---|---|
-| 1 | Config parsée, labyrinthe affiché, Pac-Man qui bouge, build PyInstaller de test | mben-mer (config, build), badekeul (affichage) |
-| 2 | Pacgums, score, fantômes qui poursuivent et fuient, vies | mben-mer |
-| 3 | Niveaux, timer, pause, highscores | mben-mer (niveaux), badekeul (pause, highscores) |
-| 4 | Tous les écrans, saisie du nom, cheat mode | badekeul |
-| 5 | Packaging final, itch.io, robustesse (configs cassées) | les deux |
-| 6 | README, gestion de projet, relecture croisée, marge | les deux |
+| 1 | Config parsed, maze displayed, Pac-Man moving, test PyInstaller build | mben-mer (config, build), badekeul (display) |
+| 2 | Pac-gums, score, ghosts that chase and flee, lives | mben-mer |
+| 3 | Levels, timer, pause, highscores | mben-mer (levels), badekeul (pause, highscores) |
+| 4 | All the screens, name entry, cheat mode | badekeul |
+| 5 | Final packaging, itch.io, robustness (broken configs) | both |
+| 6 | README, project management, cross-review, buffer | both |
 
-## Réalisé
+## Done
 
 | Date | mben-mer | badekeul |
 |---|---|---|
-| 25 oct. | Analyse et traduction du sujet, estimation, analyse du package `mazegenerator` | |
-| 27 oct. | Environnement (uv, venv), parsing de la config, choix du format de validation, dépôt GitHub | |
-| 29 oct. | Invitation du binôme sur le dépôt | Premier commit : fenêtre et premiers tests pygame |
-| 6 nov. | BFS d'un fantôme (écrit en moins d'une heure) | |
-| 8 nov. | | Couche de rendu « façon MLX » (`Image`, `Screen`), affichage des sprites, mise en page avec HUD latéral, animation de Pac-Man, version de Python pour uv |
-| 11 nov. | Intégration du BFS, classe abstraite `Ghost`, `Chaser` et `Ambusher` | |
-| 13 nov. | Correction des cibles invalides (case libre la plus proche) | Liste des tâches (`TO_DO.md`) |
-| 15 nov. | Collisions basées sur la position à l'écran, `Pincer` | |
-| 17 nov. | Séparation `Game` / `Level`, chargement des niveaux, nouvelle partie, corrections du parsing, premier build PyInstaller, résolution d'un conflit de merge | |
-| 18 nov. | | Écran d'instructions, police bitmap (planche de caractères) |
-| 22 nov. | | Highscores (fichier, validation, top 10), écran des highscores, écran de fin avec saisie du nom, polices de couleur |
-| 27 nov. | | Panneaux HUD pendant la partie, suppression du bandeau d'aide des menus |
-| 28 – 30 nov. | Pacgums et super-pacgums, mode mangeable dans `Ghost`, fuite, sortie échelonnée, fantômes en attente inoffensifs, `Patroller` (remplace `Shy`), points par fantôme, correction de l'enchaînement des niveaux | Score et chrono du niveau, valeurs du HUD, correction de la victoire au dernier niveau |
-| 1er – 2 déc. | Accélération des fantômes par niveau, erreur mypy du parsing | Menu de triche (6 options), Échap pour reprendre, vies en « xN », sprites clignotants des fantômes, flake8 et mypy propres, docstrings, ZQSD, chargement d'images sans plantage, nouvel écran d'instructions |
-| 4 déc. | | `Makefile`, vitesse des fantômes par niveau corrigée, config nettoyée, bannière pygame masquée |
-| 12 déc. | Gestion de projet | Hasard des pacgums, niveaux par défaut progressifs, README (anglais et français), packaging (double-clic, highscores conservés, `make package`, `HOW_TO_PLAY.txt`), gestion de projet |
+| 25 Oct. | Analysis and translation of the subject, estimate, analysis of the `mazegenerator` package | |
+| 27 Oct. | Environment (uv, venv), config parsing, choice of the validation format, GitHub repository | |
+| 29 Oct. | Invited the teammate to the repository | First commit: window and first pygame tests |
+| 6 Nov. | BFS for one ghost (written in less than an hour) | |
+| 8 Nov. | | MLX-style rendering layer (`Image`, `Screen`), sprite display, layout with side HUD, Pac-Man animation, Python version for uv |
+| 11 Nov. | BFS integration, abstract `Ghost` class, `Chaser` and `Ambusher` | |
+| 13 Nov. | Fix for invalid targets (closest free cell) | Task list (`TO_DO.md`) |
+| 15 Nov. | Collisions based on the on-screen position, `Pincer` | |
+| 17 Nov. | `Game` / `Level` split, level loading, new game, parser fixes, first PyInstaller build, merge conflict resolved | |
+| 18 Nov. | | Instructions screen, bitmap font (character sheet) |
+| 22 Nov. | | Highscores (file, validation, top 10), highscores screen, end screen with name entry, coloured fonts |
+| 27 Nov. | | In-game HUD panels, removal of the help band from the menus |
+| 28 – 30 Nov. | Pac-gums and super pac-gums, edible mode in `Ghost`, fleeing, staggered release, harmless waiting ghosts, `Patroller` (replaces `Shy`), points per ghost, fix of the level sequence | Score and level timer, HUD values, fix of the win at the last level |
+| 1 – 2 Dec. | Ghost speed-up per level, mypy error in the parser | Cheat menu (6 options), Esc to resume, lives as "xN", blinking ghost sprites, clean flake8 and mypy, docstrings, ZQSD, crash-safe image loading, new instructions screen |
+| 4 Dec. | | `Makefile`, fixed ghost speed per level, cleaned config, hidden pygame banner |
+| 12 Dec. | Project management | Pac-gum randomness, progressive default levels, README (English and French), packaging (double-click, highscores kept, `make package`, `HOW_TO_PLAY.txt`), project management |
+| 13 Dec. | | Docstrings and project management translated into English |
 
-## Écarts entre prévu et réel
+## Gaps between planned and actual
 
-- **Packaging** : le risque était identifié dès le départ, mais le premier
-  build n'a été fait que le 17 novembre (semaine 4 au lieu de 1). Il a révélé
-  un problème de chemins, corrigé le jour même. La version finale
-  (double-clic, highscores conservés, instructions, `make package`) n'a été
-  faite que le 12 décembre. Le build Linux et la page itch.io restent à faire.
-- **Le BFS a pris beaucoup moins de temps que prévu** (moins d'une heure
-  contre 3 à 4 heures estimées). Son **intégration** dans le code existant a
-  pris plus de temps, à cause des conventions de coordonnées.
-- **L'IA des fantômes a été retravaillée plusieurs fois** : le quatrième
-  fantôme a d'abord été un `Shy` (timide), puis remplacé par un `Patroller`
-  (patrouilleur), parce que son comportement ne plaisait pas en jeu.
-- **La séparation `Game` / `Level` n'était pas prévue.** Elle est devenue
-  nécessaire pour gérer plusieurs niveaux, et a demandé une restructuration du
-  projet qui a causé un conflit de merge.
-- **Le rendu a pris plus de temps que prévu.** La règle d'équivalence MLX
-  interdit `pygame.transform` et `pygame.font` : il a fallu écrire le
-  redimensionnement des sprites et une police bitmap. La mise en page a aussi
-  été refaite une fois (un agrandissement par facteur entier faisait passer un
-  labyrinthe de 728 à 390 px entre 14×14 et 15×15).
-- **Le HUD est arrivé en semaine 5 au lieu de la semaine 4**, parce qu'il
-  dépendait du score et du chrono.
-- **Le cheat mode n'était pas détaillé au départ.** Il est devenu un menu à
-  six options, utile aussi pour tester vite et pour l'évaluateur.
-- Le code est fonctionnellement complet depuis le 4 décembre.
+- **Packaging**: the risk was known from the start, but the first build was
+  only made on 17 November (week 4 instead of week 1). It revealed a path
+  problem, fixed the same day. The final version (double-click, highscores
+  kept, instructions, `make package`) was only done on 12 December. The Linux
+  build and the itch.io page are still to do.
+- **The BFS took much less time than planned** (less than an hour instead of
+  the estimated 3 to 4 hours). Its **integration** into the existing code took
+  longer, because of coordinate conventions.
+- **The ghost AI was reworked several times**: the fourth ghost was first a
+  `Shy` ghost, then replaced by a `Patroller`, because its behaviour did not
+  feel good in game.
+- **The `Game` / `Level` split was not planned.** It became necessary to
+  handle several levels, and required a restructuring of the project that
+  caused a merge conflict.
+- **Rendering took longer than planned.** The MLX equivalence rule forbids
+  `pygame.transform` and `pygame.font`: sprite resizing and a bitmap font had
+  to be written by hand. The layout was also redone once (scaling by an
+  integer factor made a maze drop from 728 to 390 px between 14×14 and
+  15×15).
+- **The HUD came in week 5 instead of week 4**, because it depended on the
+  score and the timer.
+- **The cheat mode was not detailed at first.** It became a six-option menu,
+  also useful to test quickly and for the reviewer.
+- The code has been functionally complete since 4 December.

@@ -1,26 +1,25 @@
-"""Polices du jeu : créées une seule fois, puis partagées par les écrans."""
+"""Fonts of the game: created once, then shared by the screens."""
 from .constants import FONT_WHITE_FILE, FONT_YELLOW_FILE
 from .render import Font
 
 
 class Fonts:
-    """Regroupe toutes les polices du jeu, nommées selon leur rôle.
+    """Groups all the fonts of the game, named after their role.
 
-    Chaque Font charge et agrandit sa planche à la création, ce qui est
-    lent : l'objet est donc créé une seule fois (dans App, après
-    pygame.init()) et passé aux écrans qui écrivent du texte.
+    Each Font loads and scales up its sheet when created, which is slow:
+    this object is therefore created once (in App, after pygame.init())
+    and passed to the screens that write text.
 
-    Le blanc (ombré de bleu) sert au texte normal, le jaune (ombré
-    d'orange) à ce qu'on veut mettre en valeur, comme dans les
-    images des menus.
+    White (shaded with blue) is for normal text, yellow (shaded with
+    orange) for what should stand out, like in the menu images.
     """
 
     def __init__(self) -> None:
-        """Charge les polices utilisées par les écrans du jeu.
+        """Loads the fonts used by the screens of the game.
 
-        scale 2 donne des lettres de 32 pixels (écrans plein écran :
-        highscores, fin de partie), scale 1 des lettres de 16 pixels
-        (HUD, dont les panneaux ne font que HUD_PANEL_WIDTH de large).
+        Scale 2 gives 32-pixel letters (full-screen screens: highscores,
+        end of game), scale 1 gives 16-pixel letters (HUD, whose panels
+        are only HUD_PANEL_WIDTH wide).
         """
         self.text = Font(FONT_WHITE_FILE, 2)
         self.highlight = Font(FONT_YELLOW_FILE, 2)
